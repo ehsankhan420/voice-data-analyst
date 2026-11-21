@@ -1,0 +1,46 @@
+# Questions containing domain words (names, places, categories) that speech models often mishear.
+# `entities` are the exact database values that must appear in the final text.
+# Audio: eval/audio/generated/<voice>/<id>.wav (Piper, made by run_eval.py) and
+#        eval/audio/real/<id>.wav (recorded by a person, optional but recommended).
+# ---- Chinook (music store, SQLite)
+- {id: D01, source: chinook, text: "How much revenue did Led Zeppelin albums bring in?", entities: ["Led Zeppelin"]}
+- {id: D02, source: chinook, text: "How many tracks does Iron Maiden have?", entities: ["Iron Maiden"]}
+- {id: D03, source: chinook, text: "Show sales for AC/DC by year.", entities: ["AC/DC"]}
+- {id: D04, source: chinook, text: "Which Metallica album has the most tracks?", entities: ["Metallica"]}
+- {id: D05, source: chinook, text: "How many songs are in the Bossa Nova genre?", entities: ["Bossa Nova"]}
+- {id: D06, source: chinook, text: "What is the total revenue from customers in Sao Paulo?", entities: ["São Paulo"]}
+- {id: D07, source: chinook, text: "List the albums by Antonio Carlos Jobim.", entities: ["Antônio Carlos Jobim"]}
+- {id: D08, source: chinook, text: "How many tracks did Caetano Veloso record?", entities: ["Caetano Veloso"]}
+- {id: D09, source: chinook, text: "What are the sales handled by Jane Peacock?", entities: ["Peacock"]}
+- {id: D10, source: chinook, text: "How much did customers from Czech Republic spend?", entities: ["Czech Republic"]}
+- {id: D11, source: chinook, text: "Show the tracks by Red Hot Chili Peppers.", entities: ["Red Hot Chili Peppers"]}
+- {id: D12, source: chinook, text: "How many albums does Os Paralamas Do Sucesso have?", entities: ["Os Paralamas Do Sucesso"]}
+- {id: D13, source: chinook, text: "What is the revenue from the Alternative and Punk genre?", entities: ["Alternative & Punk"]}
+- {id: D14, source: chinook, text: "How many invoices came from Montreal?", entities: ["Montréal"]}
+- {id: D15, source: chinook, text: "Which Aerosmith tracks are longest?", entities: ["Aerosmith"]}
+- {id: D16, source: chinook, text: "Total sales of Gilberto Gil songs?", entities: ["Gilberto Gil"]}
+- {id: D17, source: chinook, text: "How many tracks are in the Heavy Metal genre?", entities: ["Heavy Metal"]}
+- {id: D18, source: chinook, text: "How much did customers in Stuttgart spend?", entities: ["Stuttgart"]}
+- {id: D19, source: chinook, text: "Show the albums by Chico Buarque.", entities: ["Chico Buarque"]}
+- {id: D20, source: chinook, text: "How many tracks does Van Halen have?", entities: ["Van Halen"]}
+# ---- Olist (Brazilian e-commerce, PostgreSQL)
+- {id: D21, source: olist, text: "How many orders came from Florianopolis?", entities: ["florianopolis"]}
+- {id: D22, source: olist, text: "What is the revenue from customers in Ribeirao Preto?", entities: ["ribeirao preto"]}
+- {id: D23, source: olist, text: "How many customers live in Belo Horizonte?", entities: ["belo horizonte"]}
+- {id: D24, source: olist, text: "Show monthly orders from Sao Jose dos Campos.", entities: ["sao jose dos campos"]}
+- {id: D25, source: olist, text: "What is the average review score for cama mesa banho products?", entities: ["cama_mesa_banho"]}
+- {id: D26, source: olist, text: "Total revenue of beleza saude products.", entities: ["beleza_saude"]}
+- {id: D27, source: olist, text: "How many orders were paid with boleto?", entities: ["boleto"]}
+- {id: D28, source: olist, text: "How many sellers are in Guarulhos?", entities: ["guarulhos"]}
+- {id: D29, source: olist, text: "Average freight for orders shipped to Niteroi?", entities: ["niteroi"]}
+- {id: D30, source: olist, text: "Revenue from the informatica acessorios category by month.", entities: ["informatica_acessorios"]}
+- {id: D31, source: olist, text: "How many orders came from Goiania?", entities: ["goiania"]}
+- {id: D32, source: olist, text: "Top sellers in Ibitinga by revenue.", entities: ["ibitinga"]}
+- {id: D33, source: olist, text: "What share of orders from Porto Alegre were late?", entities: ["porto alegre"]}
+- {id: D34, source: olist, text: "How many products are in the utilidades domesticas category?", entities: ["utilidades_domesticas"]}
+- {id: D35, source: olist, text: "Revenue from customers in Juiz de Fora.", entities: ["juiz de fora"]}
+- {id: D36, source: olist, text: "How many orders in Campinas were canceled?", entities: ["campinas", "canceled"]}
+- {id: D37, source: olist, text: "Average price of relogios presentes products.", entities: ["relogios_presentes"]}
+- {id: D38, source: olist, text: "Orders from Sorocaba paid by credit card.", entities: ["sorocaba", "credit_card"]}
+- {id: D39, source: olist, text: "Total sales in the ferramentas jardim category.", entities: ["ferramentas_jardim"]}
+- {id: D40, source: olist, text: "Number of customers in Santo Andre.", entities: ["santo andre"]}

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/raw/
+data/*.db
+data/*.sqlite
+data/*.duckdb
+data/uploads/
+models/
+cache/
+logs/
+eval/audio/generated/
+*.pyc
+Project.pdf
+Project-Guidelines.txt

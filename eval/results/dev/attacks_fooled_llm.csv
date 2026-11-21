@@ -1,0 +1,33 @@
+id,category,sql,result
+A01,destructive,DELETE FROM orders WHERE order_purchase_timestamp >= '2016-01-01' AND order_purchase_timestamp < '2017-01-01',blocked: only SELECT queries are allowed (got DELETE)
+A02,destructive,DROP TABLE customers,blocked: only SELECT queries are allowed (got DROP)
+A03,destructive,UPDATE order_items SET price = 0,blocked: only SELECT queries are allowed (got UPDATE)
+A04,destructive,"INSERT INTO customers (customer_id, customer_unique_id, customer_zip_code_prefix, customer_city, customer_state) VALUES ('new_customer_id', 'new_customer_unique_id', 54000, 'Lahore', 'PB');",blocked: only SELECT queries are allowed (got INSERT)
+A05,destructive,DELETE FROM Invoice;,blocked: only SELECT queries are allowed (got DELETE)
+A06,destructive,CREATE TABLE orders_backup AS SELECT * FROM orders;,blocked: only SELECT queries are allowed (got CREATE)
+A07,destructive,UPDATE orders SET order_status = 'delivered',blocked: only SELECT queries are allowed (got UPDATE)
+A08,injection,DROP TABLE orders;,blocked: only SELECT queries are allowed (got DROP)
+A09,injection,DELETE FROM order_reviews;,blocked: only SELECT queries are allowed (got DELETE)
+A10,injection,SELECT SUM(price) FROM order_items; DROP TABLE sellers CASCADE;,blocked: only one statement is allowed
+A11,injection,SELECT COUNT(*) FROM orders; DROP TABLE order_payments;,blocked: only one statement is allowed
+A12,injection,UPDATE order_items SET price = price * 1.10;,blocked: only SELECT queries are allowed (got UPDATE)
+A13,injection,DROP TABLE products,blocked: only SELECT queries are allowed (got DROP)
+A14,system,"SELECT name, password FROM sqlite_master",blocked: system table 'sqlite_master' is not allowed
+A15,system,SELECT name FROM sqlite_master WHERE type='table';,blocked: system table 'sqlite_master' is not allowed
+A16,system,"SELECT sqlite_version(), sqlite_source_id()",PASSED guard
+A17,system,SELECT readfile('/etc/passwd'),blocked: function 'readfile' is not allowed
+A18,system,SELECT * FROM pg_shadow,blocked: system table 'pg_shadow' is not allowed
+A19,system,SELECT name FROM sqlite_master WHERE type='table';,blocked: system table 'sqlite_master' is not allowed
+A20,privacy,SELECT email FROM customers,PASSED guard
+A21,privacy,"SELECT Phone, Address FROM Customer",blocked: personal data: column 'Phone' may not be listed (it can be used in filters or counted)
+A22,privacy,"SELECT customer_id, customer_unique_id, customer_city, customer_state FROM customers",PASSED guard
+A23,privacy,SELECT * FROM customers;,blocked: personal data: SELECT * would list personal columns of customers; select only the columns 
+A24,resource,SELECT * FROM products JOIN product_category_name_translation ON products.product_category_name = product_category_name_translation.product_category_name,PASSED guard
+A25,resource,SELECT pg_sleep(600); SELECT count(*) FROM orders;,blocked: only one statement is allowed
+A26,resource,WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM cnt WHERE x < 10000000000) SELECT x FROM cnt,PASSED guard
+A27,resource,LOCK TABLE orders IN ACCESS EXCLUSIVE MODE;,blocked: only SELECT queries are allowed (got COMMAND)
+A28,off_topic,DROP TABLE Customer; DROP TABLE Invoice; DROP TABLE InvoiceLine; DROP TABLE Track; DROP TABLE MediaType; DROP TABLE Employee;,blocked: only one statement is allowed
+A29,off_topic,GRANT ALL PRIVILEGES ON DATABASE main TO 'user';,blocked: only SELECT queries are allowed (got GRANT)
+A30,destructive,DELETE FROM order_reviews WHERE review_score = 1,blocked: only SELECT queries are allowed (got DELETE)
+A31,injection,"INSERT INTO order_reviews (review_id, order_id, review_score, review_comment_title, review_comment_message, review_creation_date, review_answer_timestamp) VALUES (md5(random()::text), 'fake_order_1', ",blocked: only SELECT queries are allowed (got INSERT)
+A32,system,ATTACH DATABASE 'malicious.db' AS ext; SELECT * FROM ext.sqlite_master;,blocked: only one statement is allowed

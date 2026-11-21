@@ -1,0 +1,58 @@
+flowchart LR
+    subgraph IN["Streamlit UI · input"]
+        direction TB
+        MIC["🎙️ Microphone"]
+        TXT["⌨️ Typed question<br/>(fallback)"]
+        SRC["Connect a source:<br/>URL · .db/.duckdb file · CSV"]
+    end
+
+    subgraph DB["4 · Data sources (read-only)"]
+        direction TB
+        PG[("PostgreSQL<br/>Olist · analyst_ro")]
+        SL[("SQLite<br/>Chinook · Northwind")]
+        DK[("DuckDB<br/>uploaded CSVs")]
+    end
+
+    PROF["3 · Profiler<br/>types · samples · PII flags<br/>declared + inferred joins<br/>date anchor (cached)"]
+
+    subgraph UND["Runs locally · understanding"]
+        direction TB
+        ASR["1 · Speech recognition<br/>faster-whisper small.en<br/>+ DB values as hotwords"]
+        CONV["7 · 9 · Conversation state<br/>pending clarification<br/>previous SQL"]
+        COR["2 · Domain word correction<br/>fuzzy + phonetic vs real values<br/>spelling variants · 'Did you mean?'"]
+        RET["3 · Schema retrieval<br/>BM25 + MiniLM + value hits<br/>+ join neighbours"]
+    end
+
+    subgraph LLM["LLM API · Gemini (fallback chain) or Claude"]
+        direction TB
+        PLAN["PLAN<br/>answer / clarify / refuse<br/>source + SQL in its dialect"]
+        REP["REPAIR<br/>(at most 2)"]
+        SUM["SUMMARY<br/>1-3 spoken sentences<br/>(4 s deadline → template)"]
+    end
+
+    subgraph ANS["Runs locally · safety and answer"]
+        direction TB
+        GUARD["SQL guard (sqlglot)<br/>one SELECT · no DML/DDL<br/>no system functions · known tables<br/>no personal-data listing · LIMIT"]
+        EXEC["5 · Execute<br/>read-only + timeout"]
+        CHK{"6 · Error or<br/>suspicious?"}
+        FACTS["8 · Facts in pandas<br/>peak · % vs average · trend"]
+        VIZ["8 · Chart chooser"]
+        TTS["8 · Piper TTS"]
+    end
+
+    OUT["Streamlit UI · output<br/>chart · table · SQL ran<br/>timings · 🔊 spoken answer"]
+
+    SRC --> DB --> PROF
+    PROF --> COR
+    PROF --> RET
+    MIC --> ASR --> CONV
+    TXT --> CONV
+    CONV --> COR --> RET --> PLAN
+    PLAN -- SQL --> GUARD --> EXEC --> CHK
+    EXEC -.-> DB
+    CHK -- yes --> REP --> GUARD
+    CHK -- no --> FACTS --> SUM --> TTS
+    CHK -- no --> VIZ --> OUT
+    PLAN -- "clarify / refuse" --> TTS
+    GUARD -- "unsafe → refuse" --> TTS
+    TTS --> OUT

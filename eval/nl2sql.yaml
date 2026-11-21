@@ -1,0 +1,165 @@
+# Question -> SQL gold set. Scored by EXECUTION: the predicted result must contain every gold
+# column's values (column names, column order and extra columns are ignored).
+# ---- Chinook (SQLite)
+- id: S01
+  source: chinook
+  question: How many customers are there?
+  gold: SELECT COUNT(*) FROM Customer
+- id: S02
+  source: chinook
+  question: Which five countries have the most customers?
+  gold: SELECT Country, COUNT(*) AS n FROM Customer GROUP BY Country ORDER BY n DESC, Country LIMIT 5
+- id: S03
+  source: chinook
+  question: What is the total revenue from all invoices?
+  gold: SELECT ROUND(SUM(Total), 2) FROM Invoice
+- id: S04
+  source: chinook
+  question: Which genre has the most tracks?
+  gold: SELECT g.Name FROM Track t JOIN Genre g ON t.GenreId = g.GenreId GROUP BY g.Name ORDER BY COUNT(*) DESC LIMIT 1
+- id: S05
+  source: chinook
+  question: Show revenue by year.
+  gold: SELECT strftime('%Y', InvoiceDate) AS year, ROUND(SUM(Total), 2) FROM Invoice GROUP BY 1 ORDER BY 1
+- id: S06
+  source: chinook
+  question: Who are the top 3 artists by number of tracks?
+  gold: SELECT ar.Name, COUNT(*) AS n FROM Track t JOIN Album al ON t.AlbumId = al.AlbumId JOIN Artist ar ON al.ArtistId = ar.ArtistId GROUP BY ar.Name ORDER BY n DESC LIMIT 3
+- id: S07
+  source: chinook
+  question: How much revenue did each sales support agent generate?
+  gold: SELECT e.FirstName || ' ' || e.LastName AS agent, ROUND(SUM(i.Total), 2) FROM Invoice i JOIN Customer c ON i.CustomerId = c.CustomerId JOIN Employee e ON c.SupportRepId = e.EmployeeId GROUP BY agent
+- id: S08
+  source: chinook
+  question: What is the average track length in minutes?
+  gold: SELECT ROUND(AVG(Milliseconds) / 60000.0, 2) FROM Track
+- id: S09
+  source: chinook
+  question: How many tracks does Iron Maiden have?
+  gold: SELECT COUNT(*) FROM Track t JOIN Album al ON t.AlbumId = al.AlbumId JOIN Artist ar ON al.ArtistId = ar.ArtistId WHERE ar.Name = 'Iron Maiden'
+- id: S10
+  source: chinook
+  question: Which media type is used by the most tracks?
+  gold: SELECT m.Name FROM Track t JOIN MediaType m ON t.MediaTypeId = m.MediaTypeId GROUP BY m.Name ORDER BY COUNT(*) DESC LIMIT 1
+- id: S11
+  source: chinook
+  question: Which 5 artists earned the most revenue?
+  gold: SELECT ar.Name, ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS revenue FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId JOIN Album al ON t.AlbumId = al.AlbumId JOIN Artist ar ON al.ArtistId = ar.ArtistId GROUP BY ar.ArtistId ORDER BY revenue DESC LIMIT 5
+- id: S12
+  source: chinook
+  question: What is the revenue per genre?
+  gold: SELECT g.Name, ROUND(SUM(il.UnitPrice * il.Quantity), 2) FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON t.GenreId = g.GenreId GROUP BY g.Name
+- id: S13
+  source: chinook
+  question: How many invoices were there in each month of 2024?
+  gold: SELECT strftime('%m', InvoiceDate) AS month, COUNT(*) FROM Invoice WHERE strftime('%Y', InvoiceDate) = '2024' GROUP BY 1 ORDER BY 1
+- id: S14
+  source: chinook
+  question: Which customer spent the most money?
+  gold: SELECT c.FirstName || ' ' || c.LastName FROM Invoice i JOIN Customer c ON i.CustomerId = c.CustomerId GROUP BY c.CustomerId ORDER BY SUM(i.Total) DESC LIMIT 1
+- id: S15
+  source: chinook
+  question: How many playlists are there?
+  gold: SELECT COUNT(*) FROM Playlist
+- id: S16
+  source: chinook
+  question: What is the average invoice total per country?
+  gold: SELECT BillingCountry, ROUND(AVG(Total), 2) FROM Invoice GROUP BY BillingCountry
+- id: S17
+  source: chinook
+  question: Which albums have more than 25 tracks?
+  gold: SELECT al.Title FROM Track t JOIN Album al ON t.AlbumId = al.AlbumId GROUP BY al.AlbumId HAVING COUNT(*) > 25
+- id: S18
+  source: chinook
+  question: How many employees report to the general manager?
+  gold: SELECT COUNT(*) FROM Employee e JOIN Employee m ON e.ReportsTo = m.EmployeeId WHERE m.Title = 'General Manager'
+- id: S19
+  source: chinook
+  question: What is the revenue from the Rock genre?
+  gold: SELECT ROUND(SUM(il.UnitPrice * il.Quantity), 2) FROM InvoiceLine il JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON t.GenreId = g.GenreId WHERE g.Name = 'Rock'
+- id: S20
+  source: chinook
+  question: Which city had the highest total sales?
+  gold: SELECT BillingCity FROM Invoice GROUP BY BillingCity ORDER BY SUM(Total) DESC LIMIT 1
+# ---- Olist (PostgreSQL). Where a label could legitimately be named differently (e.g. Portuguese
+#      vs English category names), the gold query returns only the numbers.
+- id: O01
+  source: olist
+  question: How many orders are there in total?
+  gold: SELECT COUNT(*) FROM orders
+- id: O02
+  source: olist
+  question: How many orders were delivered?
+  gold: SELECT COUNT(*) FROM orders WHERE order_status = 'delivered'
+- id: O03
+  source: olist
+  question: Which five states have the most customers?
+  gold: SELECT customer_state, COUNT(*) AS n FROM customers GROUP BY customer_state ORDER BY n DESC LIMIT 5
+- id: O04
+  source: olist
+  question: What is the average review score?
+  gold: SELECT ROUND(AVG(review_score)::numeric, 2) FROM order_reviews
+- id: O05
+  source: olist
+  question: What is the total revenue from all order items?
+  gold: SELECT ROUND(SUM(price)::numeric, 2) FROM order_items
+- id: O06
+  source: olist
+  question: Which payment type is used most often?
+  gold: SELECT payment_type FROM order_payments GROUP BY payment_type ORDER BY COUNT(*) DESC LIMIT 1
+- id: O07
+  source: olist
+  question: How many orders were placed each year?
+  gold: SELECT EXTRACT(YEAR FROM order_purchase_timestamp)::int AS year, COUNT(*) FROM orders GROUP BY 1 ORDER BY 1
+- id: O08
+  source: olist
+  question: What are the top 5 product categories by revenue?
+  gold: SELECT ROUND(SUM(oi.price)::numeric, 2) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_category_name ORDER BY revenue DESC LIMIT 5
+- id: O09
+  source: olist
+  question: What is the average freight value per order item?
+  gold: SELECT ROUND(AVG(freight_value)::numeric, 2) FROM order_items
+- id: O10
+  source: olist
+  question: How many sellers are in the state of Sao Paulo?
+  gold: SELECT COUNT(*) FROM sellers WHERE seller_state = 'SP'
+- id: O11
+  source: olist
+  question: Show the number of orders per month in 2017.
+  gold: SELECT to_char(order_purchase_timestamp, 'YYYY-MM') AS month, COUNT(*) FROM orders WHERE EXTRACT(YEAR FROM order_purchase_timestamp) = 2017 GROUP BY 1 ORDER BY 1
+- id: O12
+  source: olist
+  question: Which city has the most customers?
+  gold: SELECT customer_city FROM customers GROUP BY customer_city ORDER BY COUNT(*) DESC LIMIT 1
+- id: O13
+  source: olist
+  question: How many reviews have a score of 1?
+  gold: SELECT COUNT(*) FROM order_reviews WHERE review_score = 1
+- id: O14
+  source: olist
+  question: What is the total payment value for each payment type?
+  gold: SELECT payment_type, ROUND(SUM(payment_value)::numeric, 2) FROM order_payments GROUP BY payment_type
+- id: O15
+  source: olist
+  question: How many orders came from customers in Rio de Janeiro city?
+  gold: SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE c.customer_city = 'rio de janeiro'
+- id: O16
+  source: olist
+  question: What was the total revenue last quarter?
+  gold: SELECT ROUND(SUM(oi.price)::numeric, 2) FROM order_items oi JOIN orders o ON oi.order_id = o.order_id WHERE o.order_purchase_timestamp >= '2018-07-01' AND o.order_purchase_timestamp < '2018-10-01'
+- id: O17
+  source: olist
+  question: What is the average number of installments for credit card payments?
+  gold: SELECT ROUND(AVG(payment_installments)::numeric, 2) FROM order_payments WHERE payment_type = 'credit_card'
+- id: O18
+  source: olist
+  question: Which seller state generates the most revenue?
+  gold: SELECT s.seller_state FROM order_items oi JOIN sellers s ON oi.seller_id = s.seller_id GROUP BY s.seller_state ORDER BY SUM(oi.price) DESC LIMIT 1
+- id: O19
+  source: olist
+  question: How many products are in the health and beauty category?
+  gold: SELECT COUNT(*) FROM products WHERE product_category_name = 'beleza_saude'
+- id: O20
+  source: olist
+  question: What percentage of orders were canceled?
+  gold: SELECT ROUND(100.0 * SUM(CASE WHEN order_status = 'canceled' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM orders

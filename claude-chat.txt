@@ -1,0 +1,39 @@
+For you, Voice Data Analyst (Project 4) will be easier. It has more modules (10 against 5), but each one is simpler, and most of them match work you already know.
+
+Why Voice Data Analyst is easier for you
+
+English only. You only need one speech model for one language. Running Whisper locally on English questions works well, even with small models on a laptop.
+No real-time streaming. The user asks a question, then waits for the answer, so a delay of 2–4 seconds is fine.
+The LLM API does most of the hard work. It writes the SQL, asks clarifying questions, handles follow-ups and writes the spoken summary. Only the speech recognition and the voice output have to run locally.
+It fits your background. It’s mostly SQL, schema profiling and charts, which is data analytics work you’ve done at Siemens and Jazz.
+Data is easy to get and legal. The Olist dataset is free and ready to use.
+
+Why Speech Recognition + Subtitles is harder for a single student
+
+Five languages, including dialect Arabic. You’d need to test and debug speech recognition in languages you mostly don’t speak.
+Evaluation needs a correct transcript for every language. To report error rates in all five languages, you need accurate reference transcripts of the commentary. Getting those for Arabic or Italian football clips is a lot of manual work.
+It has to be real-time. Live audio, stable subtitles without flickering, and measuring the delay at each stage is the hardest kind of engineering to get working on a normal laptop.
+Clip rights. You may only use commentary clips you have the right to use, and those are hard to find.
+
+What to watch for in Voice Data Analyst
+
+A database you’ve never seen at the demo. Don’t write any code that only works for Olist. Profile the database automatically (tables, columns, sample values, foreign keys) and give the LLM only the tables that matter for each question.
+Dangerous questions. Use read-only database connections. Also check every query with a SQL parser like sqlglot and allow only SELECT. That way the LLM can never run a harmful query, even if it writes one.
+Multiple data sources. SQLAlchemy lets you connect SQLite, PostgreSQL and uploaded CSVs through one interface. sqlglot can also convert SQL between dialects.
+Misheard words. Compare what Whisper heard with the real values in the database using fuzzy matching (rapidfuzz), so “sao paolo” becomes “sao paulo”. This is simple and works well.
+
+A simple stack
+
+App: Streamlit, with its built-in audio input
+Speech recognition: faster-whisper, small.en model
+Voice output: Piper
+SQL: Claude or another LLM API
+Charts: Plotly
+
+A rough plan for the 3 weeks until Nov 30
+
+Week 1: Load Olist into SQLite and PostgreSQL, build schema profiling, and get question-to-SQL working with typed text.
+Week 2: Add voice in and out, word correction, self-repair, clarification and follow-ups.
+Week 3: Safety checks and attack questions, evaluation, report, architecture diagram and the Loom video.
+
+Working alone may also earn you bonus marks and some flexibility at the demo. If you want, I can help you set up the project structure or write the first module.

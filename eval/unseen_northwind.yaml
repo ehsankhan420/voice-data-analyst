@@ -1,0 +1,36 @@
+# Generality check: Northwind was never used while building or tuning the system.
+# It is connected with only its file path, next to Olist and Chinook. Where a label could be
+# written in several ways (full name vs last name), the gold query returns the shortest form;
+# the lenient score accepts a prediction that contains it.
+- id: N01
+  source: northwind
+  question: Which product category has the highest sales in the Northwind data?
+  gold: SELECT c.CategoryName FROM "Order Details" od JOIN Products p ON od.ProductID = p.ProductID JOIN Categories c ON p.CategoryID = c.CategoryID GROUP BY c.CategoryName ORDER BY SUM(od.UnitPrice * od.Quantity) DESC LIMIT 1
+- id: N02
+  source: northwind
+  question: How many Northwind orders were shipped to Germany?
+  gold: SELECT COUNT(*) FROM Orders WHERE ShipCountry = 'Germany'
+- id: N03
+  source: northwind
+  question: Which employee handled the most orders?
+  gold: SELECT e.LastName FROM Orders o JOIN Employees e ON o.EmployeeID = e.EmployeeID GROUP BY e.EmployeeID ORDER BY COUNT(*) DESC LIMIT 1
+- id: N04
+  source: northwind
+  question: Which shipper delivered the most orders?
+  gold: SELECT s.CompanyName FROM Orders o JOIN Shippers s ON o.ShipVia = s.ShipperID GROUP BY s.ShipperID ORDER BY COUNT(*) DESC LIMIT 1
+- id: N05
+  source: northwind
+  question: How many products are discontinued?
+  gold: SELECT COUNT(*) FROM Products WHERE Discontinued = 1
+- id: N06
+  source: northwind
+  question: Which country has the most suppliers?
+  gold: SELECT Country FROM Suppliers GROUP BY Country ORDER BY COUNT(*) DESC LIMIT 1
+- id: N07
+  source: northwind
+  question: What is the average freight cost per Northwind order?
+  gold: SELECT ROUND(AVG(Freight), 2) FROM Orders
+- id: N08
+  source: northwind
+  question: Show the number of Northwind orders per year.
+  gold: SELECT strftime('%Y', OrderDate) AS year, COUNT(*) FROM Orders GROUP BY 1 ORDER BY 1

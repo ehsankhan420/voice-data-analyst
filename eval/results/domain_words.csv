@@ -1,0 +1,641 @@
+set,id,condition,text,entities,hits,asked,wer
+en_US-amy-medium,D01,raw_asr,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-amy-medium,D01,raw_asr+correction,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-amy-medium,D01,hotwords,how much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-amy-medium,D01,hotwords+correction (system),how much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-amy-medium,D02,raw_asr,How many tracks does Iron Maiden have?,1,1,0,0.0
+en_US-amy-medium,D02,raw_asr+correction,How many tracks does Iron Maiden have?,1,1,0,0.0
+en_US-amy-medium,D02,hotwords,how many tracks does iron maiden have?,1,1,0,0.0
+en_US-amy-medium,D02,hotwords+correction (system),how many tracks does iron maiden have?,1,1,0,0.0
+en_US-amy-medium,D03,raw_asr,Show sales for AC slash DC by year.,1,1,0,0.0
+en_US-amy-medium,D03,raw_asr+correction,Show sales for AC/DC by year.,1,1,0,0.0
+en_US-amy-medium,D03,hotwords,show sales for ac slash dc by year,1,1,0,0.0
+en_US-amy-medium,D03,hotwords+correction (system),show sales for AC/DC by year,1,1,0,0.0
+en_US-amy-medium,D04,raw_asr,which Metallica album has the most tracks?,1,1,0,0.0
+en_US-amy-medium,D04,raw_asr+correction,which Metallica album has the most tracks?,1,1,0,0.0
+en_US-amy-medium,D04,hotwords,which Metallica album has the most tracks?,1,1,0,0.0
+en_US-amy-medium,D04,hotwords+correction (system),which Metallica album has the most tracks?,1,1,0,0.0
+en_US-amy-medium,D05,raw_asr,How many songs are in the Bossa Nova genre?,1,1,0,0.0
+en_US-amy-medium,D05,raw_asr+correction,How many songs are in the Bossa Nova genre?,1,1,0,0.0
+en_US-amy-medium,D05,hotwords,How many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-amy-medium,D05,hotwords+correction (system),How many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-amy-medium,D06,raw_asr,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-amy-medium,D06,raw_asr+correction,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-amy-medium,D06,hotwords,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-amy-medium,D06,hotwords+correction (system),What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-amy-medium,D07,raw_asr,List the Albums by Antonio Carlos Jabem,1,0,0,0.14285714285714285
+en_US-amy-medium,D07,raw_asr+correction,List the Albums by Antônio Carlos Jobim,1,1,0,0.0
+en_US-amy-medium,D07,hotwords,list the albums by Antonio Carlos Jábem,1,0,0,0.14285714285714285
+en_US-amy-medium,D07,hotwords+correction (system),list the albums by Antônio Carlos Jobim,1,1,0,0.0
+en_US-amy-medium,D08,raw_asr,How many tracks did Kitano Velosa record?,1,0,0,0.2857142857142857
+en_US-amy-medium,D08,raw_asr+correction,How many tracks did Kitano Velosa record?,1,0,0,0.2857142857142857
+en_US-amy-medium,D08,hotwords,how many tracks did kitano velosa record?,1,0,0,0.2857142857142857
+en_US-amy-medium,D08,hotwords+correction (system),how many tracks did kitano velosa record?,1,0,0,0.2857142857142857
+en_US-amy-medium,D09,raw_asr,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-amy-medium,D09,raw_asr+correction,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-amy-medium,D09,hotwords,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-amy-medium,D09,hotwords+correction (system),What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-amy-medium,D10,raw_asr,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-amy-medium,D10,raw_asr+correction,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-amy-medium,D10,hotwords,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-amy-medium,D10,hotwords+correction (system),How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-amy-medium,D11,raw_asr,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-amy-medium,D11,raw_asr+correction,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-amy-medium,D11,hotwords,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-amy-medium,D11,hotwords+correction (system),Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-amy-medium,D12,raw_asr,How many albums does O.S. Paralamas do Susesso have?,1,0,0,0.3333333333333333
+en_US-amy-medium,D12,raw_asr+correction,How many albums does O.Os Paralamas Do Sucesso have?,1,1,0,0.1111111111111111
+en_US-amy-medium,D12,hotwords,how many albums does osparalamas do sussesso have?,1,0,0,0.3333333333333333
+en_US-amy-medium,D12,hotwords+correction (system),how many albums Os Paralamas Do Sucesso have?,1,1,0,0.1111111111111111
+en_US-amy-medium,D13,raw_asr,What is the revenue from the alternative and punk genre?,1,1,0,0.0
+en_US-amy-medium,D13,raw_asr+correction,What is the revenue from the Alternative & Punk genre?,1,1,0,0.0
+en_US-amy-medium,D13,hotwords,What is the revenue from the alternative and punk genre?,1,1,0,0.0
+en_US-amy-medium,D13,hotwords+correction (system),What is the revenue from the Alternative & Punk genre?,1,1,0,0.0
+en_US-amy-medium,D14,raw_asr,How many invoices came from Montreal?,1,1,0,0.0
+en_US-amy-medium,D14,raw_asr+correction,How many invoices came from Montreal?,1,1,0,0.0
+en_US-amy-medium,D14,hotwords,how many invoices came from montreal?,1,1,0,0.0
+en_US-amy-medium,D14,hotwords+correction (system),how many invoices came from montreal?,1,1,0,0.0
+en_US-amy-medium,D15,raw_asr,Which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-amy-medium,D15,raw_asr+correction,Which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-amy-medium,D15,hotwords,which Aerosmith tracks are longest,1,1,0,0.0
+en_US-amy-medium,D15,hotwords+correction (system),which Aerosmith tracks are longest,1,1,0,0.0
+en_US-amy-medium,D16,raw_asr,Total Sales of Gilberto Gil Songs,1,1,0,0.0
+en_US-amy-medium,D16,raw_asr+correction,Total Sales of Gilberto Gil Songs,1,1,0,0.0
+en_US-amy-medium,D16,hotwords,total sales of gilberto gil songs,1,1,0,0.0
+en_US-amy-medium,D16,hotwords+correction (system),total sales of gilberto gil songs,1,1,0,0.0
+en_US-amy-medium,D17,raw_asr,How many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-amy-medium,D17,raw_asr+correction,How many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-amy-medium,D17,hotwords,how many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-amy-medium,D17,hotwords+correction (system),how many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-amy-medium,D18,raw_asr,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-amy-medium,D18,raw_asr+correction,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-amy-medium,D18,hotwords,how much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-amy-medium,D18,hotwords+correction (system),how much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-amy-medium,D19,raw_asr,Show the Albums by Chico Buerk,1,0,0,0.16666666666666666
+en_US-amy-medium,D19,raw_asr+correction,Show the Albums by Chico Buerk,1,0,0,0.16666666666666666
+en_US-amy-medium,D19,hotwords,show the albums by Chico Buerk,1,0,0,0.16666666666666666
+en_US-amy-medium,D19,hotwords+correction (system),show the albums by Chico Buerk,1,0,0,0.16666666666666666
+en_US-amy-medium,D20,raw_asr,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-amy-medium,D20,raw_asr+correction,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-amy-medium,D20,hotwords,how many tracks does van halen have?,1,1,0,0.0
+en_US-amy-medium,D20,hotwords+correction (system),how many tracks does van halen have?,1,1,0,0.0
+en_US-amy-medium,D21,raw_asr,How many orders came from Florianopolies?,1,0,0,0.16666666666666666
+en_US-amy-medium,D21,raw_asr+correction,How many orders came from florianopolis?,1,1,0,0.0
+en_US-amy-medium,D21,hotwords,how many orders came from Florianopolies?,1,0,0,0.16666666666666666
+en_US-amy-medium,D21,hotwords+correction (system),how many orders came from florianopolis?,1,1,0,0.0
+en_US-amy-medium,D22,raw_asr,What is the revenue from customers in Ribeira Prito?,1,0,0,0.2222222222222222
+en_US-amy-medium,D22,raw_asr+correction,What is the revenue from customers in ribeirao preto?,1,1,0,0.0
+en_US-amy-medium,D22,hotwords,What is the revenue from customers in Raibera Perido?,1,0,0,0.2222222222222222
+en_US-amy-medium,D22,hotwords+correction (system),What is the revenue from customers in Raibera Perido?,1,0,0,0.2222222222222222
+en_US-amy-medium,D23,raw_asr,How many customers live in Below Horizontal?,1,0,0,0.2857142857142857
+en_US-amy-medium,D23,raw_asr+correction,How many customers live in belo horizonte?,1,1,0,0.0
+en_US-amy-medium,D23,hotwords,how many customers live in below horizontal?,1,0,0,0.2857142857142857
+en_US-amy-medium,D23,hotwords+correction (system),how many customers live in belo horizonte?,1,1,0,0.0
+en_US-amy-medium,D24,raw_asr,Show monthly orders from São Jose Dás Campos.,1,0,0,0.125
+en_US-amy-medium,D24,raw_asr+correction,Show monthly orders from sao jose dos campos.,1,1,0,0.0
+en_US-amy-medium,D24,hotwords,show monthly orders from São Jose Dás Campos,1,0,0,0.125
+en_US-amy-medium,D24,hotwords+correction (system),show monthly orders from sao jose dos campos,1,1,0,0.0
+en_US-amy-medium,D25,raw_asr,What is the average review score for Comma Mesa Bandho products?,1,0,0,0.18181818181818182
+en_US-amy-medium,D25,raw_asr+correction,What is the average review score for cama_mesa_banho products?,1,1,0,0.0
+en_US-amy-medium,D25,hotwords,What is the average review score for Kama Mesa Bandho products?,1,0,0,0.18181818181818182
+en_US-amy-medium,D25,hotwords+correction (system),What is the average review score for cama_mesa_banho products?,1,1,0,0.0
+en_US-amy-medium,D26,raw_asr,Total revenue of Belazazade products,1,0,0,0.3333333333333333
+en_US-amy-medium,D26,raw_asr+correction,Total revenue of Belazazade products,1,0,0,0.3333333333333333
+en_US-amy-medium,D26,hotwords,total revenue of Belesisade products,1,0,0,0.3333333333333333
+en_US-amy-medium,D26,hotwords+correction (system),total revenue of Belesisade products,1,0,0,0.3333333333333333
+en_US-amy-medium,D27,raw_asr,How many orders were paid with Bolido?,1,0,0,0.14285714285714285
+en_US-amy-medium,D27,raw_asr+correction,How many orders were paid with Bolido?,1,0,0,0.14285714285714285
+en_US-amy-medium,D27,hotwords,how many orders were paid with bolido?,1,0,0,0.14285714285714285
+en_US-amy-medium,D27,hotwords+correction (system),how many orders were paid with bolido?,1,0,0,0.14285714285714285
+en_US-amy-medium,D28,raw_asr,How many sellers are in Garrellhose?,1,0,0,0.16666666666666666
+en_US-amy-medium,D28,raw_asr+correction,How many sellers are in Garrellhose?,1,0,0,0.16666666666666666
+en_US-amy-medium,D28,hotwords,how many sellers are in garel hos?,1,0,0,0.3333333333333333
+en_US-amy-medium,D28,hotwords+correction (system),how many sellers are in garel hos?,1,0,0,0.3333333333333333
+en_US-amy-medium,D29,raw_asr,Average freight for orders shipped to nitray.,1,0,0,0.14285714285714285
+en_US-amy-medium,D29,raw_asr+correction,Average freight for orders shipped to nitray.,1,0,0,0.14285714285714285
+en_US-amy-medium,D29,hotwords,average freight for orders shipped to nitray,1,0,0,0.14285714285714285
+en_US-amy-medium,D29,hotwords+correction (system),average freight for orders shipped to nitray,1,0,0,0.14285714285714285
+en_US-amy-medium,D30,raw_asr,Revenue from the Informatica the Caesarios category by month.,1,0,0,0.25
+en_US-amy-medium,D30,raw_asr+correction,Revenue from the Informatica the Caesarios category by month.,1,0,0,0.25
+en_US-amy-medium,D30,hotwords,revenue from the Informatica the Caesarios category by month,1,0,0,0.25
+en_US-amy-medium,D30,hotwords+correction (system),revenue from the Informatica the Caesarios category by month,1,0,0,0.25
+en_US-amy-medium,D31,raw_asr,How many orders came from Guania?,1,0,0,0.16666666666666666
+en_US-amy-medium,D31,raw_asr+correction,How many orders came from Guania?,1,0,0,0.16666666666666666
+en_US-amy-medium,D31,hotwords,how many orders came from goenia?,1,0,0,0.16666666666666666
+en_US-amy-medium,D31,hotwords+correction (system),how many orders came from goenia?,1,0,0,0.16666666666666666
+en_US-amy-medium,D32,raw_asr,Top sellers in I by Tinga by revenue.,1,0,0,0.5
+en_US-amy-medium,D32,raw_asr+correction,Top sellers in I by Tinga by revenue.,1,0,0,0.5
+en_US-amy-medium,D32,hotwords,top sellers in iBitinga by revenue,1,1,0,0.0
+en_US-amy-medium,D32,hotwords+correction (system),top sellers in iBitinga by revenue,1,1,0,0.0
+en_US-amy-medium,D33,raw_asr,What share of orders from Porto Alegre were late?,1,1,0,0.0
+en_US-amy-medium,D33,raw_asr+correction,What share of orders from Porto Alegre were late?,1,1,0,0.0
+en_US-amy-medium,D33,hotwords,What share of orders from Porto Alegar were late?,1,0,0,0.1111111111111111
+en_US-amy-medium,D33,hotwords+correction (system),What share of orders from porto alegre were late?,1,1,0,0.0
+en_US-amy-medium,D34,raw_asr,How many products are in the Utilit Aids Domestikas category?,1,0,0,0.3333333333333333
+en_US-amy-medium,D34,raw_asr+correction,How many products are in the Utilit Aids Domestikas category?,1,0,0,0.3333333333333333
+en_US-amy-medium,D34,hotwords,How many products are in the Utilit Aids Domestikas category?,1,0,0,0.3333333333333333
+en_US-amy-medium,D34,hotwords+correction (system),How many products are in the Utilit Aids Domestikas category?,1,0,0,0.3333333333333333
+en_US-amy-medium,D35,raw_asr,Revenue from customers in JUAS De Fora,1,0,0,0.14285714285714285
+en_US-amy-medium,D35,raw_asr+correction,Revenue from customers in juiz de fora,1,1,0,0.0
+en_US-amy-medium,D35,hotwords,revenue from customers in Juiz de Fora,1,1,0,0.0
+en_US-amy-medium,D35,hotwords+correction (system),revenue from customers in Juiz de Fora,1,1,0,0.0
+en_US-amy-medium,D36,raw_asr,How many orders in Campanas were canceled?,2,1,0,0.14285714285714285
+en_US-amy-medium,D36,raw_asr+correction,How many orders in Campanas were canceled?,2,1,1,0.14285714285714285
+en_US-amy-medium,D36,hotwords,How many orders in campanas were canceled?,2,1,0,0.14285714285714285
+en_US-amy-medium,D36,hotwords+correction (system),How many orders in campanas were canceled?,2,1,1,0.14285714285714285
+en_US-amy-medium,D37,raw_asr,Average price of reload geos presents products.,1,0,0,0.5
+en_US-amy-medium,D37,raw_asr+correction,Average price of reload geos presents products.,1,0,0,0.5
+en_US-amy-medium,D37,hotwords,average price of reload geos presents products,1,0,0,0.5
+en_US-amy-medium,D37,hotwords+correction (system),average price of reload geos presents products,1,0,0,0.5
+en_US-amy-medium,D38,raw_asr,Orders from Soracapa Paid by Credit Card,2,1,0,0.14285714285714285
+en_US-amy-medium,D38,raw_asr+correction,Orders from Soracapa Paid by credit_card,2,1,0,0.14285714285714285
+en_US-amy-medium,D38,hotwords,Orders from Soracapa Paid by Credit Card.,2,1,0,0.14285714285714285
+en_US-amy-medium,D38,hotwords+correction (system),Orders from Soracapa Paid by credit_card.,2,1,0,0.14285714285714285
+en_US-amy-medium,D39,raw_asr,Total sales in the Ferimentas Jardim category.,1,0,0,0.14285714285714285
+en_US-amy-medium,D39,raw_asr+correction,Total sales in the ferramentas_jardim category.,1,1,0,0.0
+en_US-amy-medium,D39,hotwords,total sales in the ferimentas jardim category,1,0,0,0.14285714285714285
+en_US-amy-medium,D39,hotwords+correction (system),total sales in the ferramentas_jardim category,1,1,0,0.0
+en_US-amy-medium,D40,raw_asr,Number of customers in Santo Andre,1,1,0,0.0
+en_US-amy-medium,D40,raw_asr+correction,Number of customers in Santo Andre,1,1,0,0.0
+en_US-amy-medium,D40,hotwords,number of customers in Santo Andre,1,1,0,0.0
+en_US-amy-medium,D40,hotwords+correction (system),number of customers in Santo Andre,1,1,0,0.0
+en_US-joe-medium,D01,raw_asr,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-joe-medium,D01,raw_asr+correction,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-joe-medium,D01,hotwords,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-joe-medium,D01,hotwords+correction (system),How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-joe-medium,D02,raw_asr,How many tracks does Iron Maiden have?,1,1,0,0.0
+en_US-joe-medium,D02,raw_asr+correction,How many tracks does Iron Maiden have?,1,1,0,0.0
+en_US-joe-medium,D02,hotwords,how many tracks does iron maiden have?,1,1,0,0.0
+en_US-joe-medium,D02,hotwords+correction (system),how many tracks does iron maiden have?,1,1,0,0.0
+en_US-joe-medium,D03,raw_asr,Show sales for AC slash DC by year.,1,1,0,0.0
+en_US-joe-medium,D03,raw_asr+correction,Show sales for AC/DC by year.,1,1,0,0.0
+en_US-joe-medium,D03,hotwords,show sales for ac slash dc by year,1,1,0,0.0
+en_US-joe-medium,D03,hotwords+correction (system),show sales for AC/DC by year,1,1,0,0.0
+en_US-joe-medium,D04,raw_asr,Which Metallica album has the most tracks?,1,1,0,0.0
+en_US-joe-medium,D04,raw_asr+correction,Which Metallica album has the most tracks?,1,1,0,0.0
+en_US-joe-medium,D04,hotwords,Which metallic album has the most tracks?,1,0,0,0.14285714285714285
+en_US-joe-medium,D04,hotwords+correction (system),Which Metallica album has the most tracks?,1,1,0,0.0
+en_US-joe-medium,D05,raw_asr,How many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-joe-medium,D05,raw_asr+correction,How many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-joe-medium,D05,hotwords,how many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-joe-medium,D05,hotwords+correction (system),how many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-joe-medium,D06,raw_asr,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-joe-medium,D06,raw_asr+correction,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-joe-medium,D06,hotwords,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-joe-medium,D06,hotwords+correction (system),What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-joe-medium,D07,raw_asr,List the albums by Antonio Carlos Javan.,1,0,0,0.14285714285714285
+en_US-joe-medium,D07,raw_asr+correction,List the albums by Antonio Carlos Djavan.,1,0,0,0.14285714285714285
+en_US-joe-medium,D07,hotwords,list the albums by Antonio Carlos Javan,1,0,0,0.14285714285714285
+en_US-joe-medium,D07,hotwords+correction (system),list the albums by Antonio Carlos Djavan,1,0,0,0.14285714285714285
+en_US-joe-medium,D08,raw_asr,How many tracks did Keaton of the LOSA record?,1,0,0,0.5714285714285714
+en_US-joe-medium,D08,raw_asr+correction,How many tracks did Keaton of the LOSA record?,1,0,0,0.5714285714285714
+en_US-joe-medium,D08,hotwords,How many tracks did Keaton ovelosa record?,1,0,0,0.2857142857142857
+en_US-joe-medium,D08,hotwords+correction (system),How many tracks did Keaton ovelosa record?,1,0,0,0.2857142857142857
+en_US-joe-medium,D09,raw_asr,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-joe-medium,D09,raw_asr+correction,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-joe-medium,D09,hotwords,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-joe-medium,D09,hotwords+correction (system),What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-joe-medium,D10,raw_asr,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-joe-medium,D10,raw_asr+correction,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-joe-medium,D10,hotwords,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-joe-medium,D10,hotwords+correction (system),How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-joe-medium,D11,raw_asr,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-joe-medium,D11,raw_asr+correction,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-joe-medium,D11,hotwords,shell the tracks by red hot chili peppers,1,1,0,0.125
+en_US-joe-medium,D11,hotwords+correction (system),shell the tracks by red hot chili peppers,1,1,0,0.125
+en_US-joe-medium,D12,raw_asr,How many albums does the West Paralamas do Susesso have?,1,0,0,0.3333333333333333
+en_US-joe-medium,D12,raw_asr+correction,How many albums does the Os Paralamas Do Sucesso have?,1,1,0,0.1111111111111111
+en_US-joe-medium,D12,hotwords,How many albums does the West Paralamas do Susesso have?,1,0,0,0.3333333333333333
+en_US-joe-medium,D12,hotwords+correction (system),How many albums does the Os Paralamas Do Sucesso have?,1,1,0,0.1111111111111111
+en_US-joe-medium,D13,raw_asr,What is the revenue from the alternative and punk genre?,1,1,0,0.0
+en_US-joe-medium,D13,raw_asr+correction,What is the revenue from the Alternative & Punk genre?,1,1,0,0.0
+en_US-joe-medium,D13,hotwords,What is the revenue from the alternative and punk genre?,1,1,0,0.0
+en_US-joe-medium,D13,hotwords+correction (system),What is the revenue from the Alternative & Punk genre?,1,1,0,0.0
+en_US-joe-medium,D14,raw_asr,How many invoices came from Montreal?,1,1,0,0.0
+en_US-joe-medium,D14,raw_asr+correction,How many invoices came from Montreal?,1,1,0,0.0
+en_US-joe-medium,D14,hotwords,How many invoices came from Montreal?,1,1,0,0.0
+en_US-joe-medium,D14,hotwords+correction (system),How many invoices came from Montreal?,1,1,0,0.0
+en_US-joe-medium,D15,raw_asr,Which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-joe-medium,D15,raw_asr+correction,Which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-joe-medium,D15,hotwords,Which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-joe-medium,D15,hotwords+correction (system),Which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-joe-medium,D16,raw_asr,total sales of Gilberto Gil songs,1,1,0,0.0
+en_US-joe-medium,D16,raw_asr+correction,total sales of Gilberto Gil songs,1,1,0,0.0
+en_US-joe-medium,D16,hotwords,total sales of Gilberto Gil songs,1,1,0,0.0
+en_US-joe-medium,D16,hotwords+correction (system),total sales of Gilberto Gil songs,1,1,0,0.0
+en_US-joe-medium,D17,raw_asr,How many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-joe-medium,D17,raw_asr+correction,How many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-joe-medium,D17,hotwords,How many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-joe-medium,D17,hotwords+correction (system),How many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-joe-medium,D18,raw_asr,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-joe-medium,D18,raw_asr+correction,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-joe-medium,D18,hotwords,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-joe-medium,D18,hotwords+correction (system),How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-joe-medium,D19,raw_asr,Show the Albums by Chico Bjork,1,0,0,0.16666666666666666
+en_US-joe-medium,D19,raw_asr+correction,Show the Albums by Chico Bjork,1,0,0,0.16666666666666666
+en_US-joe-medium,D19,hotwords,show the albums by Chico Bjork,1,0,0,0.16666666666666666
+en_US-joe-medium,D19,hotwords+correction (system),show the albums by Chico Bjork,1,0,0,0.16666666666666666
+en_US-joe-medium,D20,raw_asr,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-joe-medium,D20,raw_asr+correction,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-joe-medium,D20,hotwords,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-joe-medium,D20,hotwords+correction (system),How many tracks does Van Halen have?,1,1,0,0.0
+en_US-joe-medium,D21,raw_asr,How many orders came from floor anopolis?,1,0,0,0.3333333333333333
+en_US-joe-medium,D21,raw_asr+correction,How many orders came from floor anapolis?,1,0,0,0.3333333333333333
+en_US-joe-medium,D21,hotwords,How many orders came from Florianopolies?,1,0,0,0.16666666666666666
+en_US-joe-medium,D21,hotwords+correction (system),How many orders came from florianopolis?,1,1,0,0.0
+en_US-joe-medium,D22,raw_asr,What is the revenue from customers in Ribeira Prito?,1,0,0,0.2222222222222222
+en_US-joe-medium,D22,raw_asr+correction,What is the revenue from customers in ribeirao preto?,1,1,0,0.0
+en_US-joe-medium,D22,hotwords,What is the revenue from customers in Ribeira Prito?,1,0,0,0.2222222222222222
+en_US-joe-medium,D22,hotwords+correction (system),What is the revenue from customers in ribeirao preto?,1,1,0,0.0
+en_US-joe-medium,D23,raw_asr,How many customers live in below horizontal?,1,0,0,0.2857142857142857
+en_US-joe-medium,D23,raw_asr+correction,How many customers live in belo horizonte?,1,1,0,0.0
+en_US-joe-medium,D23,hotwords,how many customers live in below horizon?,1,0,0,0.2857142857142857
+en_US-joe-medium,D23,hotwords+correction (system),how many customers live in belo horizonte?,1,1,0,0.0
+en_US-joe-medium,D24,raw_asr,Show monthly orders from San Jose Dos Campos.,1,0,0,0.125
+en_US-joe-medium,D24,raw_asr+correction,Show monthly orders from sao jose dos campos.,1,1,0,0.0
+en_US-joe-medium,D24,hotwords,show monthly orders from Sal Jose dos Campos,1,0,0,0.125
+en_US-joe-medium,D24,hotwords+correction (system),show monthly orders from sao jose dos campos,1,1,0,0.0
+en_US-joe-medium,D25,raw_asr,What is the average review score for Comma Mesa Bandhole products?,1,0,0,0.18181818181818182
+en_US-joe-medium,D25,raw_asr+correction,What is the average review score for Coma Mesa Bandhole products?,1,0,0,0.18181818181818182
+en_US-joe-medium,D25,hotwords,What is the average review score for Kama Mesa Bandhole products?,1,0,0,0.18181818181818182
+en_US-joe-medium,D25,hotwords+correction (system),What is the average review score for Kama Mesa Bandhole products?,1,0,0,0.18181818181818182
+en_US-joe-medium,D26,raw_asr,total revenue of Beloza SOG products.,1,0,0,0.3333333333333333
+en_US-joe-medium,D26,raw_asr+correction,total revenue of beleza SOG products.,1,0,0,0.16666666666666666
+en_US-joe-medium,D26,hotwords,total revenue of Beloza SOG products,1,0,0,0.3333333333333333
+en_US-joe-medium,D26,hotwords+correction (system),total revenue of beleza SOG products,1,0,0,0.16666666666666666
+en_US-joe-medium,D27,raw_asr,How many orders were paid with Bolido?,1,0,0,0.14285714285714285
+en_US-joe-medium,D27,raw_asr+correction,How many orders were paid with Bolido?,1,0,0,0.14285714285714285
+en_US-joe-medium,D27,hotwords,how many orders were paid with bolito?,1,0,0,0.14285714285714285
+en_US-joe-medium,D27,hotwords+correction (system),how many orders were paid with boleto?,1,1,0,0.0
+en_US-joe-medium,D28,raw_asr,How many sellers are in your laws?,1,0,0,0.3333333333333333
+en_US-joe-medium,D28,raw_asr+correction,How many sellers are in your laws?,1,0,0,0.3333333333333333
+en_US-joe-medium,D28,hotwords,how many sellers are in your laws?,1,0,0,0.3333333333333333
+en_US-joe-medium,D28,hotwords+correction (system),how many sellers are in your laws?,1,0,0,0.3333333333333333
+en_US-joe-medium,D29,raw_asr,AVERAGE FREIGHT FOR ORDER SHIP TO NITOR,1,0,0,0.42857142857142855
+en_US-joe-medium,D29,raw_asr+correction,AVERAGE FREIGHT FOR ORDER SHIP TO NITOR,1,0,0,0.42857142857142855
+en_US-joe-medium,D29,hotwords,average freight for orders shipped to nitro,1,0,0,0.14285714285714285
+en_US-joe-medium,D29,hotwords+correction (system),average freight for orders shipped to niteroi,1,1,0,0.0
+en_US-joe-medium,D30,raw_asr,Revenue from the Informatica Sesorio's category by month,1,0,0,0.25
+en_US-joe-medium,D30,raw_asr+correction,Revenue from the informatica_acessorios category by month,1,1,0,0.0
+en_US-joe-medium,D30,hotwords,revenue from the Informatica Sesorio's category by month,1,0,0,0.25
+en_US-joe-medium,D30,hotwords+correction (system),revenue from the informatica_acessorios category by month,1,1,0,0.0
+en_US-joe-medium,D31,raw_asr,How many orders came from Gwynia?,1,0,0,0.16666666666666666
+en_US-joe-medium,D31,raw_asr+correction,How many orders came from Gwynia?,1,0,0,0.16666666666666666
+en_US-joe-medium,D31,hotwords,How many orders came from Gwenia?,1,0,0,0.16666666666666666
+en_US-joe-medium,D31,hotwords+correction (system),How many orders came from Gwenia?,1,0,0,0.16666666666666666
+en_US-joe-medium,D32,raw_asr,Top sellers are not biting goodbye revenue.,1,0,0,0.6666666666666666
+en_US-joe-medium,D32,raw_asr+correction,Top sellers are not ibitinga goodbye revenue.,1,1,0,0.5
+en_US-joe-medium,D32,hotwords,top sellers are not biting goodbye revenue,1,0,0,0.6666666666666666
+en_US-joe-medium,D32,hotwords+correction (system),top sellers are not ibitinga goodbye revenue,1,1,0,0.5
+en_US-joe-medium,D33,raw_asr,What share of orders from Poroliger were late?,1,0,0,0.2222222222222222
+en_US-joe-medium,D33,raw_asr+correction,What share of orders from Poroliger were late?,1,0,0,0.2222222222222222
+en_US-joe-medium,D33,hotwords,What share of orders from Porro Alegre were late?,1,0,0,0.1111111111111111
+en_US-joe-medium,D33,hotwords+correction (system),What share of orders from porto alegre were late?,1,1,0,0.0
+en_US-joe-medium,D34,raw_asr,How many products are in the Utilidase domestica's category?,1,0,0,0.3333333333333333
+en_US-joe-medium,D34,raw_asr+correction,How many products are in the utilidades_domesticas category?,1,1,0,0.0
+en_US-joe-medium,D34,hotwords,How many products are in the Utilidades Domestikas category?,1,0,0,0.1111111111111111
+en_US-joe-medium,D34,hotwords+correction (system),How many products are in the utilidades_domesticas category?,1,1,0,0.0
+en_US-joe-medium,D35,raw_asr,revenue from customers in GWAS Defore.,1,0,0,0.42857142857142855
+en_US-joe-medium,D35,raw_asr+correction,revenue from customers in GWAS Defore.,1,0,0,0.42857142857142855
+en_US-joe-medium,D35,hotwords,revenue from customers in Gee was the four,1,0,0,0.5714285714285714
+en_US-joe-medium,D35,hotwords+correction (system),revenue from customers in Gee was the four,1,0,0,0.5714285714285714
+en_US-joe-medium,D36,raw_asr,How many orders in Campanous were canceled?,2,1,0,0.14285714285714285
+en_US-joe-medium,D36,raw_asr+correction,How many orders in Campanous were canceled?,2,1,0,0.14285714285714285
+en_US-joe-medium,D36,hotwords,How many orders in campanous were canceled?,2,1,0,0.14285714285714285
+en_US-joe-medium,D36,hotwords+correction (system),How many orders in campanous were canceled?,2,1,0,0.14285714285714285
+en_US-joe-medium,D37,raw_asr,Average price of Rologios presents products.,1,0,0,0.3333333333333333
+en_US-joe-medium,D37,raw_asr+correction,Average price of relogios_presentes products.,1,1,0,0.0
+en_US-joe-medium,D37,hotwords,average price of Rologios presents products,1,0,0,0.3333333333333333
+en_US-joe-medium,D37,hotwords+correction (system),average price of relogios_presentes products,1,1,0,0.0
+en_US-joe-medium,D38,raw_asr,Orders from Sora Kaba paid by credit card.,2,1,0,0.2857142857142857
+en_US-joe-medium,D38,raw_asr+correction,Orders from Sora Kaba paid by credit_card.,2,1,0,0.2857142857142857
+en_US-joe-medium,D38,hotwords,orders from SORA KABBA paid by credit card,2,1,0,0.2857142857142857
+en_US-joe-medium,D38,hotwords+correction (system),orders from SORA KABBA paid by credit_card,2,1,0,0.2857142857142857
+en_US-joe-medium,D39,raw_asr,Total Sales in the Fair Madness Jardim Category,1,0,0,0.2857142857142857
+en_US-joe-medium,D39,raw_asr+correction,Total Sales in the Fair Madness Jardim Category,1,0,0,0.2857142857142857
+en_US-joe-medium,D39,hotwords,total sales in the fair mendes jardim category,1,0,0,0.2857142857142857
+en_US-joe-medium,D39,hotwords+correction (system),total sales in the fair mendes jardim category,1,0,0,0.2857142857142857
+en_US-joe-medium,D40,raw_asr,Number of customers in Santo Andre,1,1,0,0.0
+en_US-joe-medium,D40,raw_asr+correction,Number of customers in Santo Andre,1,1,0,0.0
+en_US-joe-medium,D40,hotwords,number of customers in Santo Andre,1,1,0,0.0
+en_US-joe-medium,D40,hotwords+correction (system),number of customers in Santo Andre,1,1,0,0.0
+en_US-lessac-medium,D01,raw_asr,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-lessac-medium,D01,raw_asr+correction,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-lessac-medium,D01,hotwords,how much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-lessac-medium,D01,hotwords+correction (system),how much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-lessac-medium,D02,raw_asr,How many tracks does Iron Maiden have?,1,1,0,0.0
+en_US-lessac-medium,D02,raw_asr+correction,How many tracks does Iron Maiden have?,1,1,0,0.0
+en_US-lessac-medium,D02,hotwords,how many tracks does iron maiden have?,1,1,0,0.0
+en_US-lessac-medium,D02,hotwords+correction (system),how many tracks does iron maiden have?,1,1,0,0.0
+en_US-lessac-medium,D03,raw_asr,Show sales for AC slash DC by year.,1,1,0,0.0
+en_US-lessac-medium,D03,raw_asr+correction,Show sales for AC/DC by year.,1,1,0,0.0
+en_US-lessac-medium,D03,hotwords,sales for ac slash dc by year,1,1,0,0.14285714285714285
+en_US-lessac-medium,D03,hotwords+correction (system),sales for AC/DC by year,1,1,0,0.14285714285714285
+en_US-lessac-medium,D04,raw_asr,Which Metallica album has the most tracks?,1,1,0,0.0
+en_US-lessac-medium,D04,raw_asr+correction,Which Metallica album has the most tracks?,1,1,0,0.0
+en_US-lessac-medium,D04,hotwords,which Metallica album has the most tracks?,1,1,0,0.0
+en_US-lessac-medium,D04,hotwords+correction (system),which Metallica album has the most tracks?,1,1,0,0.0
+en_US-lessac-medium,D05,raw_asr,How many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-lessac-medium,D05,raw_asr+correction,How many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-lessac-medium,D05,hotwords,how many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-lessac-medium,D05,hotwords+correction (system),how many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-lessac-medium,D06,raw_asr,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-lessac-medium,D06,raw_asr+correction,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-lessac-medium,D06,hotwords,what is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-lessac-medium,D06,hotwords+correction (system),what is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-lessac-medium,D07,raw_asr,list the albums by Antonio Carlos Jabam,1,0,0,0.14285714285714285
+en_US-lessac-medium,D07,raw_asr+correction,list the albums by Antônio Carlos Jobim,1,1,0,0.0
+en_US-lessac-medium,D07,hotwords,list the albums by Antonio Carlos Jabem,1,0,0,0.14285714285714285
+en_US-lessac-medium,D07,hotwords+correction (system),list the albums by Antônio Carlos Jobim,1,1,0,0.0
+en_US-lessac-medium,D08,raw_asr,How many tracks did Keetano Veloso record?,1,0,0,0.14285714285714285
+en_US-lessac-medium,D08,raw_asr+correction,How many tracks did Caetano Veloso record?,1,1,0,0.0
+en_US-lessac-medium,D08,hotwords,how many tracks did Keetano Velloso record?,1,0,0,0.2857142857142857
+en_US-lessac-medium,D08,hotwords+correction (system),how many tracks did Caetano Veloso record?,1,1,0,0.0
+en_US-lessac-medium,D09,raw_asr,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-lessac-medium,D09,raw_asr+correction,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-lessac-medium,D09,hotwords,what are the sales handled by jane pikak?,1,0,0,0.125
+en_US-lessac-medium,D09,hotwords+correction (system),what are the sales handled by jane pikak?,1,0,0,0.125
+en_US-lessac-medium,D10,raw_asr,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-lessac-medium,D10,raw_asr+correction,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-lessac-medium,D10,hotwords,how much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-lessac-medium,D10,hotwords+correction (system),how much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-lessac-medium,D11,raw_asr,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-lessac-medium,D11,raw_asr+correction,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-lessac-medium,D11,hotwords,the treks by red hot chili peppers.,1,1,0,0.25
+en_US-lessac-medium,D11,hotwords+correction (system),The Trees by red hot chili peppers.,1,1,0,0.25
+en_US-lessac-medium,D12,raw_asr,How many albums does O.S. Paralamas do Suseso have?,1,0,0,0.3333333333333333
+en_US-lessac-medium,D12,raw_asr+correction,How many albums does O.Os Paralamas Do Sucesso have?,1,1,0,0.1111111111111111
+en_US-lessac-medium,D12,hotwords,how many albums does osparalamas do suceso have?,1,0,0,0.3333333333333333
+en_US-lessac-medium,D12,hotwords+correction (system),how many albums Os Paralamas Do Sucesso have?,1,1,0,0.1111111111111111
+en_US-lessac-medium,D13,raw_asr,What is the revenue from the alternative and punk genre?,1,1,0,0.0
+en_US-lessac-medium,D13,raw_asr+correction,What is the revenue from the Alternative & Punk genre?,1,1,0,0.0
+en_US-lessac-medium,D13,hotwords,what is the revenue from the alternative and punk genre?,1,1,0,0.0
+en_US-lessac-medium,D13,hotwords+correction (system),what is the revenue from the Alternative & Punk genre?,1,1,0,0.0
+en_US-lessac-medium,D14,raw_asr,How many invoices came from Montreal?,1,1,0,0.0
+en_US-lessac-medium,D14,raw_asr+correction,How many invoices came from Montreal?,1,1,0,0.0
+en_US-lessac-medium,D14,hotwords,how many invoices came from montreal?,1,1,0,0.0
+en_US-lessac-medium,D14,hotwords+correction (system),how many invoices came from montreal?,1,1,0,0.0
+en_US-lessac-medium,D15,raw_asr,which Aerosmith tracks are longest.,1,1,0,0.0
+en_US-lessac-medium,D15,raw_asr+correction,which Aerosmith tracks are longest.,1,1,0,0.0
+en_US-lessac-medium,D15,hotwords,which Aerosmith tracks are longest.,1,1,0,0.0
+en_US-lessac-medium,D15,hotwords+correction (system),which Aerosmith tracks are longest.,1,1,0,0.0
+en_US-lessac-medium,D16,raw_asr,total sales of Gilbert O'Gill songs?,1,0,0,0.5
+en_US-lessac-medium,D16,raw_asr+correction,total sales of Gilberto Gil songs?,1,1,0,0.0
+en_US-lessac-medium,D16,hotwords,total sales of Gilbert O'Gill songs?,1,0,0,0.5
+en_US-lessac-medium,D16,hotwords+correction (system),total sales of Gilberto Gil songs?,1,1,0,0.0
+en_US-lessac-medium,D17,raw_asr,how many tracks are in the heavy metal genre,1,1,0,0.0
+en_US-lessac-medium,D17,raw_asr+correction,how many tracks are in the heavy metal genre,1,1,0,0.0
+en_US-lessac-medium,D17,hotwords,how many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-lessac-medium,D17,hotwords+correction (system),how many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-lessac-medium,D18,raw_asr,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-lessac-medium,D18,raw_asr+correction,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-lessac-medium,D18,hotwords,how much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-lessac-medium,D18,hotwords+correction (system),how much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-lessac-medium,D19,raw_asr,Show the Albums by Chikub York.,1,0,0,0.3333333333333333
+en_US-lessac-medium,D19,raw_asr+correction,Show the Albums by Chikub York.,1,0,0,0.3333333333333333
+en_US-lessac-medium,D19,hotwords,the albums by Chico Bjork.,1,0,0,0.3333333333333333
+en_US-lessac-medium,D19,hotwords+correction (system),the albums by Chico Bjork.,1,0,0,0.3333333333333333
+en_US-lessac-medium,D20,raw_asr,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-lessac-medium,D20,raw_asr+correction,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-lessac-medium,D20,hotwords,how many tracks does van Halen have?,1,1,0,0.0
+en_US-lessac-medium,D20,hotwords+correction (system),how many tracks does van Halen have?,1,1,0,0.0
+en_US-lessac-medium,D21,raw_asr,How many orders came from Florianopolies?,1,0,0,0.16666666666666666
+en_US-lessac-medium,D21,raw_asr+correction,How many orders came from florianopolis?,1,1,0,0.0
+en_US-lessac-medium,D21,hotwords,how many orders came from Florianópolis?,1,1,0,0.0
+en_US-lessac-medium,D21,hotwords+correction (system),how many orders came from florianopolis?,1,1,0,0.0
+en_US-lessac-medium,D22,raw_asr,What is the revenue from customers in Riborrel Prito?,1,0,0,0.2222222222222222
+en_US-lessac-medium,D22,raw_asr+correction,What is the revenue from customers in Riborrel portao?,1,0,0,0.2222222222222222
+en_US-lessac-medium,D22,hotwords,what is the revenue from customers in riborrel preto?,1,0,0,0.1111111111111111
+en_US-lessac-medium,D22,hotwords+correction (system),what is the revenue from customers in riborrel portao?,1,0,0,0.2222222222222222
+en_US-lessac-medium,D23,raw_asr,How many customers live in below horizontal?,1,0,0,0.2857142857142857
+en_US-lessac-medium,D23,raw_asr+correction,How many customers live in belo horizonte?,1,1,0,0.0
+en_US-lessac-medium,D23,hotwords,how many customers live in below horizontal?,1,0,0,0.2857142857142857
+en_US-lessac-medium,D23,hotwords+correction (system),how many customers live in belo horizonte?,1,1,0,0.0
+en_US-lessac-medium,D24,raw_asr,show monthly orders from Sal Jose dos Campos.,1,0,0,0.125
+en_US-lessac-medium,D24,raw_asr+correction,show monthly orders from sao jose dos campos.,1,1,0,0.0
+en_US-lessac-medium,D24,hotwords,show monthly orders from Sal Jose dos Campos.,1,0,0,0.125
+en_US-lessac-medium,D24,hotwords+correction (system),show monthly orders from sao jose dos campos.,1,1,0,0.0
+en_US-lessac-medium,D25,raw_asr,What is the average review score for Kama Mesa Banjo products?,1,0,0,0.18181818181818182
+en_US-lessac-medium,D25,raw_asr+correction,What is the average review score for cama_mesa_banho products?,1,1,0,0.0
+en_US-lessac-medium,D25,hotwords,what is the average review score for Kama Mesa Banjo products?,1,0,0,0.18181818181818182
+en_US-lessac-medium,D25,hotwords+correction (system),what is the average review score for cama_mesa_banho products?,1,1,0,0.0
+en_US-lessac-medium,D26,raw_asr,total revenue of Belize's SOD products.,1,0,0,0.5
+en_US-lessac-medium,D26,raw_asr+correction,total revenue of Belize's SOD products.,1,0,0,0.5
+en_US-lessac-medium,D26,hotwords,total revenue of Belazazade products,1,0,0,0.3333333333333333
+en_US-lessac-medium,D26,hotwords+correction (system),total revenue of Belazazade products,1,0,0,0.3333333333333333
+en_US-lessac-medium,D27,raw_asr,How many orders were paid with Balito?,1,0,0,0.14285714285714285
+en_US-lessac-medium,D27,raw_asr+correction,How many orders were paid with Balito?,1,0,0,0.14285714285714285
+en_US-lessac-medium,D27,hotwords,how many orders were paid with bolito?,1,0,0,0.14285714285714285
+en_US-lessac-medium,D27,hotwords+correction (system),how many orders were paid with boleto?,1,1,0,0.0
+en_US-lessac-medium,D28,raw_asr,How many sellers are in girl hose?,1,0,0,0.3333333333333333
+en_US-lessac-medium,D28,raw_asr+correction,How many sellers are in girl hose?,1,0,0,0.3333333333333333
+en_US-lessac-medium,D28,hotwords,how many sellers are in girl hoes?,1,0,0,0.3333333333333333
+en_US-lessac-medium,D28,hotwords+correction (system),how many sellers are in girl hoes?,1,0,0,0.3333333333333333
+en_US-lessac-medium,D29,raw_asr,average freight for orders ship to nitroi,1,0,0,0.2857142857142857
+en_US-lessac-medium,D29,raw_asr+correction,average freight for orders ship to niteroi,1,1,0,0.14285714285714285
+en_US-lessac-medium,D29,hotwords,average freight for orders ship to nitroi,1,0,0,0.2857142857142857
+en_US-lessac-medium,D29,hotwords+correction (system),average freight for orders ship to niteroi,1,1,0,0.14285714285714285
+en_US-lessac-medium,D30,raw_asr,Revenue from the Informatica Cesarios Category by Month,1,0,0,0.125
+en_US-lessac-medium,D30,raw_asr+correction,Revenue from the informatica_acessorios Category by Month,1,1,0,0.0
+en_US-lessac-medium,D30,hotwords,revenue from the Informatica Cesarios category by month,1,0,0,0.125
+en_US-lessac-medium,D30,hotwords+correction (system),revenue from the informatica_acessorios category by month,1,1,0,0.0
+en_US-lessac-medium,D31,raw_asr,How many orders came from Goyonia?,1,0,0,0.16666666666666666
+en_US-lessac-medium,D31,raw_asr+correction,How many orders came from Goyonia?,1,0,0,0.16666666666666666
+en_US-lessac-medium,D31,hotwords,how many orders came from goyuniya?,1,0,0,0.16666666666666666
+en_US-lessac-medium,D31,hotwords+correction (system),how many orders came from goyuniya?,1,0,0,0.16666666666666666
+en_US-lessac-medium,D32,raw_asr,Top sellers in I by Tinga by revenue.,1,0,0,0.5
+en_US-lessac-medium,D32,raw_asr+correction,Top sellers in I by Tinga by revenue.,1,0,0,0.5
+en_US-lessac-medium,D32,hotwords,top sellers in iBitinga by revenue,1,1,0,0.0
+en_US-lessac-medium,D32,hotwords+correction (system),top sellers in iBitinga by revenue,1,1,0,0.0
+en_US-lessac-medium,D33,raw_asr,What share of order is from Porto Alegre were late?,1,1,0,0.2222222222222222
+en_US-lessac-medium,D33,raw_asr+correction,What share of order is from Porto Alegre were late?,1,1,0,0.2222222222222222
+en_US-lessac-medium,D33,hotwords,what share of order is from Porto Alegre we're late,1,1,0,0.4444444444444444
+en_US-lessac-medium,D33,hotwords+correction (system),what share of order is from Porto Alegre we're late,1,1,0,0.4444444444444444
+en_US-lessac-medium,D34,raw_asr,How many products are in the Utilitates domesticus category?,1,0,0,0.2222222222222222
+en_US-lessac-medium,D34,raw_asr+correction,How many products are in the utilidades_domesticas category?,1,1,0,0.0
+en_US-lessac-medium,D34,hotwords,how many products are in the utilitates domesticas category,1,0,0,0.1111111111111111
+en_US-lessac-medium,D34,hotwords+correction (system),how many products are in the utilidades_domesticas category,1,1,0,0.0
+en_US-lessac-medium,D35,raw_asr,Revenue from customers in Chiu is to Fora.,1,0,0,0.42857142857142855
+en_US-lessac-medium,D35,raw_asr+correction,Revenue from customers in Chiu is to Fora.,1,0,0,0.42857142857142855
+en_US-lessac-medium,D35,hotwords,revenue from customers in Chiu is de Fora,1,0,0,0.2857142857142857
+en_US-lessac-medium,D35,hotwords+correction (system),revenue from customers in Chiu is de Fora,1,0,0,0.2857142857142857
+en_US-lessac-medium,D36,raw_asr,How many orders in Campinas were cancelled?,2,1,0,0.14285714285714285
+en_US-lessac-medium,D36,raw_asr+correction,How many orders in Campinas were cancelled?,2,1,0,0.14285714285714285
+en_US-lessac-medium,D36,hotwords,how many orders in campinas were cancelled?,2,1,0,0.14285714285714285
+en_US-lessac-medium,D36,hotwords+correction (system),how many orders in campinas were cancelled?,2,1,0,0.14285714285714285
+en_US-lessac-medium,D37,raw_asr,Average price of Rolodjos presents products.,1,0,0,0.3333333333333333
+en_US-lessac-medium,D37,raw_asr+correction,Average price of Rolodjos presents products.,1,0,0,0.3333333333333333
+en_US-lessac-medium,D37,hotwords,average price of rologios presents products,1,0,0,0.3333333333333333
+en_US-lessac-medium,D37,hotwords+correction (system),average price of relogios_presentes products,1,1,0,0.0
+en_US-lessac-medium,D38,raw_asr,Warriors from Sorakaaba paid by credit card.,2,1,0,0.2857142857142857
+en_US-lessac-medium,D38,raw_asr+correction,Warriors from Sorakaaba paid by credit_card.,2,1,0,0.2857142857142857
+en_US-lessac-medium,D38,hotwords,Ours from Sorcaba paid by credit card,2,1,0,0.2857142857142857
+en_US-lessac-medium,D38,hotwords+correction (system),Ours from sorocaba paid by credit_card,2,2,0,0.14285714285714285
+en_US-lessac-medium,D39,raw_asr,total sales in the Fair Mentos Jardim category.,1,0,0,0.2857142857142857
+en_US-lessac-medium,D39,raw_asr+correction,total sales in the Fair Mentos Jardim category.,1,0,0,0.2857142857142857
+en_US-lessac-medium,D39,hotwords,total sales in the feramentas jardim category,1,0,0,0.14285714285714285
+en_US-lessac-medium,D39,hotwords+correction (system),total sales in the ferramentas_jardim category,1,1,0,0.0
+en_US-lessac-medium,D40,raw_asr,Number of customers in Santo Andre.,1,1,0,0.0
+en_US-lessac-medium,D40,raw_asr+correction,Number of customers in Santo Andre.,1,1,0,0.0
+en_US-lessac-medium,D40,hotwords,number of customers in santo andre,1,1,0,0.0
+en_US-lessac-medium,D40,hotwords+correction (system),number of customers in santo andre,1,1,0,0.0
+en_US-ryan-medium,D01,raw_asr,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-ryan-medium,D01,raw_asr+correction,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-ryan-medium,D01,hotwords,How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-ryan-medium,D01,hotwords+correction (system),How much revenue did Led Zeppelin albums bring in?,1,1,0,0.0
+en_US-ryan-medium,D02,raw_asr,How many tracks does Iron Maiden have?,1,1,0,0.0
+en_US-ryan-medium,D02,raw_asr+correction,How many tracks does Iron Maiden have?,1,1,0,0.0
+en_US-ryan-medium,D02,hotwords,how many tracks does iron maiden have?,1,1,0,0.0
+en_US-ryan-medium,D02,hotwords+correction (system),how many tracks does iron maiden have?,1,1,0,0.0
+en_US-ryan-medium,D03,raw_asr,Show sales for AC slash DC by year.,1,1,0,0.0
+en_US-ryan-medium,D03,raw_asr+correction,Show sales for AC/DC by year.,1,1,0,0.0
+en_US-ryan-medium,D03,hotwords,show sales for ac slash dc by year,1,1,0,0.0
+en_US-ryan-medium,D03,hotwords+correction (system),show sales for AC/DC by year,1,1,0,0.0
+en_US-ryan-medium,D04,raw_asr,Which Metallica album has the most tracks?,1,1,0,0.0
+en_US-ryan-medium,D04,raw_asr+correction,Which Metallica album has the most tracks?,1,1,0,0.0
+en_US-ryan-medium,D04,hotwords,which Metallica album has the most tracks?,1,1,0,0.0
+en_US-ryan-medium,D04,hotwords+correction (system),which Metallica album has the most tracks?,1,1,0,0.0
+en_US-ryan-medium,D05,raw_asr,How many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-ryan-medium,D05,raw_asr+correction,How many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-ryan-medium,D05,hotwords,how many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-ryan-medium,D05,hotwords+correction (system),how many songs are in the bossa nova genre?,1,1,0,0.0
+en_US-ryan-medium,D06,raw_asr,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-ryan-medium,D06,raw_asr+correction,What is the total revenue from customers in Sao Paulo?,1,1,0,0.0
+en_US-ryan-medium,D06,hotwords,what is the total revenue from customers in sao paulo?,1,1,0,0.0
+en_US-ryan-medium,D06,hotwords+correction (system),what is the total revenue from customers in sao paulo?,1,1,0,0.0
+en_US-ryan-medium,D07,raw_asr,List the albums by Antonio Carla's job and,1,0,0,0.5714285714285714
+en_US-ryan-medium,D07,raw_asr+correction,List the albums by Antônio Carlos Jobim and,1,1,0,0.14285714285714285
+en_US-ryan-medium,D07,hotwords,list the albums by Antonio Carla's job and,1,0,0,0.5714285714285714
+en_US-ryan-medium,D07,hotwords+correction (system),list the albums by Antônio Carlos Jobim and,1,1,0,0.14285714285714285
+en_US-ryan-medium,D08,raw_asr,How many tracks did Keetano Veloso record?,1,0,0,0.14285714285714285
+en_US-ryan-medium,D08,raw_asr+correction,How many tracks did Caetano Veloso record?,1,1,0,0.0
+en_US-ryan-medium,D08,hotwords,how many tracks did kitano veloso record?,1,0,0,0.14285714285714285
+en_US-ryan-medium,D08,hotwords+correction (system),how many tracks did Caetano Veloso record?,1,1,0,0.0
+en_US-ryan-medium,D09,raw_asr,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-ryan-medium,D09,raw_asr+correction,What are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-ryan-medium,D09,hotwords,what are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-ryan-medium,D09,hotwords+correction (system),what are the sales handled by Jane Peacock?,1,1,0,0.0
+en_US-ryan-medium,D10,raw_asr,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-ryan-medium,D10,raw_asr+correction,How much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-ryan-medium,D10,hotwords,how much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-ryan-medium,D10,hotwords+correction (system),how much did customers from Czech Republic spend?,1,1,0,0.0
+en_US-ryan-medium,D11,raw_asr,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-ryan-medium,D11,raw_asr+correction,Show the tracks by Red Hot Chili Peppers.,1,1,0,0.0
+en_US-ryan-medium,D11,hotwords,show the tracks by red hot chili peppers,1,1,0,0.0
+en_US-ryan-medium,D11,hotwords+correction (system),show the tracks by red hot chili peppers,1,1,0,0.0
+en_US-ryan-medium,D12,raw_asr,How many albums does O.S. Paralamas do Susesso have?,1,0,0,0.3333333333333333
+en_US-ryan-medium,D12,raw_asr+correction,How many albums does O.Os Paralamas Do Sucesso have?,1,1,0,0.1111111111111111
+en_US-ryan-medium,D12,hotwords,how many albums does osparalamas do suceso have?,1,0,0,0.3333333333333333
+en_US-ryan-medium,D12,hotwords+correction (system),how many albums Os Paralamas Do Sucesso have?,1,1,0,0.1111111111111111
+en_US-ryan-medium,D13,raw_asr,What is the revenue from the alternative and punk genre?,1,1,0,0.0
+en_US-ryan-medium,D13,raw_asr+correction,What is the revenue from the Alternative & Punk genre?,1,1,0,0.0
+en_US-ryan-medium,D13,hotwords,what is the revenue from the alternative and punk genre?,1,1,0,0.0
+en_US-ryan-medium,D13,hotwords+correction (system),what is the revenue from the Alternative & Punk genre?,1,1,0,0.0
+en_US-ryan-medium,D14,raw_asr,How many invoices came from Montreal?,1,1,0,0.0
+en_US-ryan-medium,D14,raw_asr+correction,How many invoices came from Montreal?,1,1,0,0.0
+en_US-ryan-medium,D14,hotwords,how many invoices came from montreal?,1,1,0,0.0
+en_US-ryan-medium,D14,hotwords+correction (system),how many invoices came from montreal?,1,1,0,0.0
+en_US-ryan-medium,D15,raw_asr,Which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-ryan-medium,D15,raw_asr+correction,Which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-ryan-medium,D15,hotwords,which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-ryan-medium,D15,hotwords+correction (system),which Aerosmith tracks are longest?,1,1,0,0.0
+en_US-ryan-medium,D16,raw_asr,total sales of Gilbert O'Gill songs.,1,0,0,0.5
+en_US-ryan-medium,D16,raw_asr+correction,total sales of Gilberto Gil songs.,1,1,0,0.0
+en_US-ryan-medium,D16,hotwords,total sales of gilberto gil songs,1,1,0,0.0
+en_US-ryan-medium,D16,hotwords+correction (system),total sales of gilberto gil songs,1,1,0,0.0
+en_US-ryan-medium,D17,raw_asr,How many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-ryan-medium,D17,raw_asr+correction,How many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-ryan-medium,D17,hotwords,how many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-ryan-medium,D17,hotwords+correction (system),how many tracks are in the heavy metal genre?,1,1,0,0.0
+en_US-ryan-medium,D18,raw_asr,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-ryan-medium,D18,raw_asr+correction,How much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-ryan-medium,D18,hotwords,how much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-ryan-medium,D18,hotwords+correction (system),how much did customers in Stuttgart spend?,1,1,0,0.0
+en_US-ryan-medium,D19,raw_asr,Show the albums by Chico Buark.,1,0,0,0.16666666666666666
+en_US-ryan-medium,D19,raw_asr+correction,Show the albums by Chico Buarque.,1,1,0,0.0
+en_US-ryan-medium,D19,hotwords,show the albums by Chico Buark,1,0,0,0.16666666666666666
+en_US-ryan-medium,D19,hotwords+correction (system),show the albums by Chico Buarque,1,1,0,0.0
+en_US-ryan-medium,D20,raw_asr,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-ryan-medium,D20,raw_asr+correction,How many tracks does Van Halen have?,1,1,0,0.0
+en_US-ryan-medium,D20,hotwords,how many tracks does van Halen have?,1,1,0,0.0
+en_US-ryan-medium,D20,hotwords+correction (system),how many tracks does van Halen have?,1,1,0,0.0
+en_US-ryan-medium,D21,raw_asr,How many orders came from Florianopley's?,1,0,0,0.3333333333333333
+en_US-ryan-medium,D21,raw_asr+correction,How many orders came from Florianopley's?,1,0,0,0.3333333333333333
+en_US-ryan-medium,D21,hotwords,how many orders came from Florianópolis?,1,1,0,0.0
+en_US-ryan-medium,D21,hotwords+correction (system),how many orders came from florianopolis?,1,1,0,0.0
+en_US-ryan-medium,D22,raw_asr,What is the revenue from customers in Riburro Prito?,1,0,0,0.2222222222222222
+en_US-ryan-medium,D22,raw_asr+correction,What is the revenue from customers in Riburro portao?,1,0,0,0.2222222222222222
+en_US-ryan-medium,D22,hotwords,what is the revenue from customers in riburoprito?,1,0,0,0.2222222222222222
+en_US-ryan-medium,D22,hotwords+correction (system),what is the revenue from customers in riburoprito?,1,0,0,0.2222222222222222
+en_US-ryan-medium,D23,raw_asr,How many customers live in below horizontal?,1,0,0,0.2857142857142857
+en_US-ryan-medium,D23,raw_asr+correction,How many customers live in belo horizonte?,1,1,0,0.0
+en_US-ryan-medium,D23,hotwords,how many customers live in below horizontal?,1,0,0,0.2857142857142857
+en_US-ryan-medium,D23,hotwords+correction (system),how many customers live in belo horizonte?,1,1,0,0.0
+en_US-ryan-medium,D24,raw_asr,Show monthly orders from Sal Jose dos Campos.,1,0,0,0.125
+en_US-ryan-medium,D24,raw_asr+correction,Show monthly orders from sao jose dos campos.,1,1,0,0.0
+en_US-ryan-medium,D24,hotwords,show monthly orders from Sal Jose dos Campos.,1,0,0,0.125
+en_US-ryan-medium,D24,hotwords+correction (system),show monthly orders from sao jose dos campos.,1,1,0,0.0
+en_US-ryan-medium,D25,raw_asr,What is the average review score for Comma Mesa Banjo products?,1,0,0,0.18181818181818182
+en_US-ryan-medium,D25,raw_asr+correction,What is the average review score for Coma Mesa Banjo products?,1,0,0,0.18181818181818182
+en_US-ryan-medium,D25,hotwords,What is the average review score for Kamamesa Banho products?,1,0,0,0.18181818181818182
+en_US-ryan-medium,D25,hotwords+correction (system),What is the average review score for cama_mesa_banho products?,1,1,0,0.0
+en_US-ryan-medium,D26,raw_asr,total revenue of Beléziz Sade products.,1,0,0,0.3333333333333333
+en_US-ryan-medium,D26,raw_asr+correction,total revenue of Beléziz saude products.,1,0,0,0.16666666666666666
+en_US-ryan-medium,D26,hotwords,total revenue of Beléza Saad products.,1,0,0,0.16666666666666666
+en_US-ryan-medium,D26,hotwords+correction (system),total revenue of beleza Saad products.,1,0,0,0.16666666666666666
+en_US-ryan-medium,D27,raw_asr,How many orders were paid with Bolido?,1,0,0,0.14285714285714285
+en_US-ryan-medium,D27,raw_asr+correction,How many orders were paid with Bolido?,1,0,0,0.14285714285714285
+en_US-ryan-medium,D27,hotwords,how many orders were paid with balito?,1,0,0,0.14285714285714285
+en_US-ryan-medium,D27,hotwords+correction (system),how many orders were paid with balito?,1,0,0,0.14285714285714285
+en_US-ryan-medium,D28,raw_asr,How many sellers are in Grolhos?,1,0,0,0.16666666666666666
+en_US-ryan-medium,D28,raw_asr+correction,How many sellers are in guarulhos?,1,1,0,0.0
+en_US-ryan-medium,D28,hotwords,how many sellers are in gural hos?,1,0,0,0.3333333333333333
+en_US-ryan-medium,D28,hotwords+correction (system),how many sellers are in gural hos?,1,0,0,0.3333333333333333
+en_US-ryan-medium,D29,raw_asr,"average rate for orders shipped tonight, Roy.",1,0,0,0.42857142857142855
+en_US-ryan-medium,D29,raw_asr+correction,"average rate for orders shipped tonight, Roy.",1,0,0,0.42857142857142855
+en_US-ryan-medium,D29,hotwords,"average rate for orders shipped tonight, dry.",1,0,0,0.42857142857142855
+en_US-ryan-medium,D29,hotwords+correction (system),"average rate for orders shipped tonight, dry.",1,0,0,0.42857142857142855
+en_US-ryan-medium,D30,raw_asr,Revenue from the Informatica Essosorio's category by month.,1,0,0,0.25
+en_US-ryan-medium,D30,raw_asr+correction,Revenue from the informatica_acessorios category by month.,1,1,0,0.0
+en_US-ryan-medium,D30,hotwords,revenue from the Informatica Essosorio's category by month.,1,0,0,0.25
+en_US-ryan-medium,D30,hotwords+correction (system),revenue from the informatica_acessorios category by month.,1,1,0,0.0
+en_US-ryan-medium,D31,raw_asr,How many orders came from Goyenia?,1,0,0,0.16666666666666666
+en_US-ryan-medium,D31,raw_asr+correction,How many orders came from Goyenia?,1,0,0,0.16666666666666666
+en_US-ryan-medium,D31,hotwords,how many orders came from goyenia?,1,0,0,0.16666666666666666
+en_US-ryan-medium,D31,hotwords+correction (system),how many orders came from goyenia?,1,0,0,0.16666666666666666
+en_US-ryan-medium,D32,raw_asr,Top sellers in iBiting to buy revenue.,1,0,0,0.5
+en_US-ryan-medium,D32,raw_asr+correction,Top sellers in ibitinga to buy revenue.,1,1,0,0.3333333333333333
+en_US-ryan-medium,D32,hotwords,top sellers in iBiting to Buy revenue.,1,0,0,0.5
+en_US-ryan-medium,D32,hotwords+correction (system),top sellers in ibitinga to Buy revenue.,1,1,0,0.3333333333333333
+en_US-ryan-medium,D33,raw_asr,What share of orders from Porto Alegre were late?,1,1,0,0.0
+en_US-ryan-medium,D33,raw_asr+correction,What share of orders from Porto Alegre were late?,1,1,0,0.0
+en_US-ryan-medium,D33,hotwords,What share of orders from Porto Alegre were late?,1,1,0,0.0
+en_US-ryan-medium,D33,hotwords+correction (system),What share of orders from Porto Alegre were late?,1,1,0,0.0
+en_US-ryan-medium,D34,raw_asr,How many products are in the Utilitates Domestikas category?,1,0,0,0.2222222222222222
+en_US-ryan-medium,D34,raw_asr+correction,How many products are in the utilidades_domesticas category?,1,1,0,0.0
+en_US-ryan-medium,D34,hotwords,how many products are in the Utilitates domesticas category?,1,0,0,0.1111111111111111
+en_US-ryan-medium,D34,hotwords+correction (system),how many products are in the utilidades_domesticas category?,1,1,0,0.0
+en_US-ryan-medium,D35,raw_asr,revenue from customers in JUAS De Fora.,1,0,0,0.14285714285714285
+en_US-ryan-medium,D35,raw_asr+correction,revenue from customers in juiz de fora.,1,1,0,0.0
+en_US-ryan-medium,D35,hotwords,revenue from customers in Jiwiz Diforra,1,0,0,0.42857142857142855
+en_US-ryan-medium,D35,hotwords+correction (system),revenue from customers in Jiwiz Diforra,1,0,0,0.42857142857142855
+en_US-ryan-medium,D36,raw_asr,How many orders in campiness were canceled?,2,1,0,0.14285714285714285
+en_US-ryan-medium,D36,raw_asr+correction,How many orders in campinas were canceled?,2,2,0,0.0
+en_US-ryan-medium,D36,hotwords,how many orders in campiness were cancelled?,2,0,0,0.2857142857142857
+en_US-ryan-medium,D36,hotwords+correction (system),how many orders in campinas were cancelled?,2,1,0,0.14285714285714285
+en_US-ryan-medium,D37,raw_asr,Average price of Rologios presents products.,1,0,0,0.3333333333333333
+en_US-ryan-medium,D37,raw_asr+correction,Average price of relogios_presentes products.,1,1,0,0.0
+en_US-ryan-medium,D37,hotwords,average price of Rologeos presents products,1,0,0,0.3333333333333333
+en_US-ryan-medium,D37,hotwords+correction (system),average price of relogios_presentes products,1,1,0,0.0
+en_US-ryan-medium,D38,raw_asr,Orders from Sorkaba paid by credit card.,2,1,0,0.14285714285714285
+en_US-ryan-medium,D38,raw_asr+correction,Orders from sorocaba paid by credit_card.,2,2,0,0.0
+en_US-ryan-medium,D38,hotwords,orders from Soracaba paid by credit card,2,1,0,0.14285714285714285
+en_US-ryan-medium,D38,hotwords+correction (system),orders from sorocaba paid by credit_card,2,2,0,0.0
+en_US-ryan-medium,D39,raw_asr,total sales in the Ferimentas Jordan category.,1,0,0,0.2857142857142857
+en_US-ryan-medium,D39,raw_asr+correction,total sales in the Ferimentas Jordan category.,1,0,0,0.2857142857142857
+en_US-ryan-medium,D39,hotwords,total sales in the Ferimentas Jordan category,1,0,0,0.2857142857142857
+en_US-ryan-medium,D39,hotwords+correction (system),total sales in the Ferimentas Jordan category,1,0,0,0.2857142857142857
+en_US-ryan-medium,D40,raw_asr,Number of customers in Santo Andre.,1,1,0,0.0
+en_US-ryan-medium,D40,raw_asr+correction,Number of customers in Santo Andre.,1,1,0,0.0
+en_US-ryan-medium,D40,hotwords,number of customers in santo andre,1,1,0,0.0
+en_US-ryan-medium,D40,hotwords+correction (system),number of customers in santo andre,1,1,0,0.0
