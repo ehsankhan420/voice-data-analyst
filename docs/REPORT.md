@@ -40,6 +40,10 @@ with a different domain. *Northwind* is kept back as an unseen database for the 
 
 ## 3. Core modules
 
+![System architecture: numbers are the core modules](architecture.png)
+
+*Figure 1. System architecture (source: `docs/architecture.mmd`; request flow in `docs/architecture.md`).*
+
 ### 3.1 Voice input (`vda/asr.py`)
 faster-whisper `small.en` runs on the CPU with int8 weights. The English-only model is more accurate
 than the multilingual model of the same size. Voice activity detection trims silence. Up to 40 values
