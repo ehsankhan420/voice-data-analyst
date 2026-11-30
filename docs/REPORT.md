@@ -2,7 +2,7 @@
 
 **Course:** Natural Language Processing, Fall 2026 · **Project 4:** Voice Data Analyst
 **Student:** Muhammad Ehsan (22i-2724), individual submission
-**Repository:** _<GitHub link>_ · **Demo video:** _<Loom link>_
+**Repository:** <https://github.com/ehsankhan420/voice-data-analyst> · **Demo video:** <https://www.loom.com/share/52833aace21e423499c211523d58914d>
 
 
 ---

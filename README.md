@@ -1,5 +1,7 @@
 # 🎙️ Voice Data Analyst
 
+**Demo video (Loom):** https://www.loom.com/share/52833aace21e423499c211523d58914d
+
 Talk to your databases. Ask a business question out loud in English, for example *"which product
 categories brought in the most revenue last quarter?"* (adapted from the example in the project
 brief), and get back:
