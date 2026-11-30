@@ -70,6 +70,28 @@ The first run got 7 questions wrong. All of the fixes are generic:
 | a `day` column holding "Sat", "Sun" drawn as a line | the name alone made it a time axis | a time axis needs date values (or a numeric year/month) |
 | "led zepelin in canada" → "Led Zeppelin **I** canada" | the 3-word phrase matched the album title "Led Zeppelin I" | a phrase that starts or ends with a little word only matches if that word is part of the value |
 
+A later check with **Olist, Chinook and Sakila connected at the same time** found two more problems:
+"Canada" exists in both Chinook and Sakila, but the LLM was told about the Chinook columns only (the list
+was cut at three columns), so "how much did customers from canada spend on film rentals" was refused. And
+the Olist city "canaa" was passed on as another spelling of "canada". Now every source that holds a
+value is named, and a spelling variant must come from the same column. The question then gives 593.63.
+
+A spoken rehearsal gave a very noisy transcript ("sin, how many thugs did Penelope, Giants actin?").
+The planner sometimes called it "off topic" and refused with ⛔, and the "yes" that followed was
+taken as a new question. Now a question that contains values found in the data is never refused as
+off topic (it is asked again: "Sorry, I didn't quite catch that…"), and a bare "yes" with nothing
+pending asks for the question. The 32 attack questions were re-run afterwards: 32/32 still refused.
+
+A full rehearsal with **Olist, Chinook and Sakila connected together** then showed:
+
+| Problem | Fix |
+|---|---|
+| "how much did customers from canada spend" answered from Chinook while the user meant Sakila | a value found in several databases is never guessed: keep the previous turn's source, or a table named only in one source ("film rentals"), or **ask which database** |
+| "penelope gines" → suggested the Olist cities "dona inês", "santa ines" before Sakila's GUINESS | suggestions from the same table / database as the other recognised names come first |
+| the LLM asked its own vague question ("Did you mean the actor Penelope?"), and "yes" counted every Penelope | when there are concrete matches, the system writes the "Did you mean…?" question itself |
+| after "no, I meant penelope gines" the SQL searched for 'gines' and said "0 films" | SQL that filters on a word known **not** to be in the data is turned into a "Did you mean…?" question |
+| one plan joined `country.country_id = city.city_id` (answer 101.75 instead of 593.63) | a JOIN that ignores the known key between two tables is sent to repair before running |
+
 One network error ("server disconnected") also happened during the run. It is now retried like an
 "overloaded" error instead of failing the question.
 

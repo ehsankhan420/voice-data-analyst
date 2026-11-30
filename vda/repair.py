@@ -2,6 +2,8 @@
 import re
 
 import pandas as pd
+import sqlglot
+from sqlglot import exp
 
 from .prompts import REPAIR_SCHEMA, REPAIR_SYSTEM
 
@@ -21,6 +23,33 @@ def suspicious(df: pd.DataFrame, question: str) -> str | None:
             return f"Column '{c}' has negative values, which is unlikely for a count or amount."
     if len(df) == 1 and df.shape[1] > 1 and PLURAL_QUESTION.search(question):
         return "The question asks for a breakdown, but only one row came back."
+    return None
+
+
+def bad_join(sql: str, dialect: str, relationships: list[dict]) -> str | None:
+    """A JOIN between two tables whose key is known, but on other columns
+    (country.country_id = city.city_id instead of city.country_id) gives silently wrong numbers."""
+    try:
+        tree = sqlglot.parse_one(sql, read=dialect)
+    except Exception:
+        return None
+    alias = {t.alias_or_name.lower(): t.name.lower() for t in tree.find_all(exp.Table)}
+    known = set()
+    for r in relationships:
+        a, b = r["from"].lower(), r["to"].lower()
+        known |= {(a, b), (b, a)}
+    related = {frozenset((a.split(".")[0], b.split(".")[0])) for a, b in known}
+    for join in tree.find_all(exp.Join):
+        on = join.args.get("on")
+        for eq in (on.find_all(exp.EQ) if on is not None else []):
+            left, right = eq.left, eq.right
+            if not (isinstance(left, exp.Column) and isinstance(right, exp.Column) and left.table and right.table):
+                continue
+            lt, rt = alias.get(left.table.lower(), left.table.lower()), alias.get(right.table.lower(), right.table.lower())
+            pair = (f"{lt}.{left.name.lower()}", f"{rt}.{right.name.lower()}")
+            if lt != rt and frozenset((lt, rt)) in related and pair not in known:
+                keys = "; ".join(f"{a} = {b}" for a, b in sorted(known) if a.split(".")[0] == lt and b.split(".")[0] == rt)
+                return f"The join {pair[0]} = {pair[1]} does not use the key that links these tables ({keys})."
     return None
 
 

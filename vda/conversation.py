@@ -7,6 +7,7 @@ import re
 from rapidfuzz import fuzz, process
 
 YES = re.compile(r"^(yes|yeah|yep|yup|sure|correct|right|exactly|that's right|that one|ok|okay)\b", re.I)
+BARE_REPLY = re.compile(r"^\W*(yes|yeah|yep|yup|sure|no|nope|correct|right|exactly|ok|okay)\W*$", re.I)  # nothing else said
 
 
 @dataclass
@@ -24,6 +25,7 @@ class Pending:
     ask: str               # what we asked the user
     options: list[str] = field(default_factory=list)  # set when the corrector found 2 close values
     heard: str = ""        # the ambiguous words in the question
+    sources: list[str] = field(default_factory=list)  # set when we asked "which database?"
 
 
 @dataclass

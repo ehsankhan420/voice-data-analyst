@@ -42,7 +42,8 @@ def _toy():
         "values": {"artists.name": ["AC/DC", "Led Zeppelin"], "genres.name": ["Alternative & Punk"],
                    "orders.status": ["shipped", "delivered"],
                    "customers.city": ["belo horizonte"], "sellers.city": ["belo horizonte", "belo horizont"],
-                   "geo.city": ["belo horizonte", "sao paulo", "sao paluo"]},
+                   "geo.city": ["belo horizonte", "sao paulo", "sao paluo", "canaa"],
+                   "customers.country": ["canada", "brazil"]},
     }])
 
 
@@ -55,6 +56,11 @@ def test_spoken_symbols_match_stored_spelling():
 def test_dirty_variant_maps_to_main_spelling():
     r = _toy().correct("customers in belo horizont")
     assert r.text == "customers in belo horizonte" and "belo horizont" in r.matches[0].variants
+
+
+def test_similar_value_in_another_column_is_not_a_variant():
+    assert _toy()._canonical("canada") == ("canada", [])          # 'canaa' is a city, not a typo
+    assert _toy()._canonical("sao paulo") == ("sao paulo", ["sao paluo"])
 
 
 def test_spelling_variants_are_not_an_ambiguity():
@@ -84,3 +90,15 @@ def test_word_close_to_a_schema_word_is_not_suggested(shop_db):
 
 def test_misheard_edge_word_that_sounds_like_the_value(shop_db):
     assert "belo horizonte" in corrector(shop_db).correct("customers who live in below horizonte").text
+
+
+def test_suggestions_prefer_the_table_of_the_recognised_name():
+    c = Corrector([
+        {"source": "dvd", "tables": {"actor": {"columns": [{"name": "first_name"}, {"name": "last_name"}]}},
+         "values": {"actor.first_name": ["PENELOPE"], "actor.last_name": ["GUINESS", "VINES"]}},
+        {"source": "shop", "tables": {"geo": {"columns": [{"name": "city"}]}},
+         "values": {"geo.city": ["dona ines", "santa ines"]}},
+    ])
+    r = c.correct("how many films did penelope gines act in")
+    assert r.suggestions and r.suggestions[0]["options"][0] == "GUINESS"
+    assert all(o in ("GUINESS", "VINES") for o in r.suggestions[0]["options"])

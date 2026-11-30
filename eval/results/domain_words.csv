@@ -404,9 +404,9 @@ en_US-lessac-medium,D21,raw_asr+correction,How many orders came from florianopol
 en_US-lessac-medium,D21,hotwords,how many orders came from Florianópolis?,1,1,0,0.0
 en_US-lessac-medium,D21,hotwords+correction (system),how many orders came from florianopolis?,1,1,0,0.0
 en_US-lessac-medium,D22,raw_asr,What is the revenue from customers in Riborrel Prito?,1,0,0,0.2222222222222222
-en_US-lessac-medium,D22,raw_asr+correction,What is the revenue from customers in Riborrel portao?,1,0,0,0.2222222222222222
+en_US-lessac-medium,D22,raw_asr+correction,What is the revenue from customers in Riborrel Porto?,1,0,0,0.2222222222222222
 en_US-lessac-medium,D22,hotwords,what is the revenue from customers in riborrel preto?,1,0,0,0.1111111111111111
-en_US-lessac-medium,D22,hotwords+correction (system),what is the revenue from customers in riborrel portao?,1,0,0,0.2222222222222222
+en_US-lessac-medium,D22,hotwords+correction (system),what is the revenue from customers in riborrel Porto?,1,0,0,0.2222222222222222
 en_US-lessac-medium,D23,raw_asr,How many customers live in below horizontal?,1,0,0,0.2857142857142857
 en_US-lessac-medium,D23,raw_asr+correction,How many customers live in belo horizonte?,1,1,0,0.0
 en_US-lessac-medium,D23,hotwords,how many customers live in below horizontal?,1,0,0,0.2857142857142857
@@ -564,7 +564,7 @@ en_US-ryan-medium,D21,raw_asr+correction,How many orders came from Florianopley'
 en_US-ryan-medium,D21,hotwords,how many orders came from Florianópolis?,1,1,0,0.0
 en_US-ryan-medium,D21,hotwords+correction (system),how many orders came from florianopolis?,1,1,0,0.0
 en_US-ryan-medium,D22,raw_asr,What is the revenue from customers in Riburro Prito?,1,0,0,0.2222222222222222
-en_US-ryan-medium,D22,raw_asr+correction,What is the revenue from customers in Riburro portao?,1,0,0,0.2222222222222222
+en_US-ryan-medium,D22,raw_asr+correction,What is the revenue from customers in Riburro Porto?,1,0,0,0.2222222222222222
 en_US-ryan-medium,D22,hotwords,what is the revenue from customers in riburoprito?,1,0,0,0.2222222222222222
 en_US-ryan-medium,D22,hotwords+correction (system),what is the revenue from customers in riburoprito?,1,0,0,0.2222222222222222
 en_US-ryan-medium,D23,raw_asr,How many customers live in below horizontal?,1,0,0,0.2857142857142857

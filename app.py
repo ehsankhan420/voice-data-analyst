@@ -98,7 +98,7 @@ def handle(text: str, timer: StageTimer, heard_by_voice: bool):
 def show_correction(ans):
     c = ans.correction
     if c and c.corrections:
-        fixes = ", ".join(f"~~{x.heard}~~ → **{x.value}**" for x in c.corrections)
+        fixes = ", ".join(dict.fromkeys(f"~~{x.heard}~~ → **{x.value}**" for x in c.corrections))
         st.caption(f"🔧 Corrected misheard words: {fixes}")
 
 

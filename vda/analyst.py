@@ -5,22 +5,35 @@ import re
 from dataclasses import dataclass, field
 
 import pandas as pd
+from rapidfuzz import fuzz
 
 from . import explain, guard, viz
 from .config import SETTINGS
-from .conversation import Conversation, Pending, Turn
+from .conversation import BARE_REPLY, Conversation, Pending, Turn
 from .corrector import CorrectionResult, Corrector
 from .llm import LLM
 from .profiler import pii_columns, profile, reference_periods, schema_text
 from .prompts import PLAN_SCHEMA, PLAN_SYSTEM
-from .repair import ask_repair, suspicious
-from .retriever import Retriever
+from .repair import ask_repair, bad_join, suspicious
+from .retriever import Retriever, _tokens
 from .sources import Source
 from .timing import StageTimer
 
 FULL_SCHEMA_MAX = 40   # a source this small can be shown whole when retrieval missed a table
 SAFETY_REASONS = ("only SELECT", "only one statement", "forbidden operation", "function '",
                   "system table", "table functions", "row locking")
+
+
+def _per_source(columns: list[str], k: int = 2) -> list[str]:
+    """At most k columns of each source, so a value found in two databases names both."""
+    seen: dict[str, int] = {}
+    out = []
+    for c in columns:
+        src = c.split(".")[0]
+        if seen.get(src, 0) < k:
+            seen[src] = seen.get(src, 0) + 1
+            out.append(c)
+    return out
 
 
 @dataclass
@@ -82,7 +95,10 @@ class Analyst:
         timer = timer or StageTimer()
         if not self.sources:
             return Answer("error", text, text, "Please connect a data source first.")
+        asked_sources = conv.pending.sources if conv.pending else []
         question, was_clarification = conv.resolve(text)
+        if not was_clarification and BARE_REPLY.match(text):  # "yes" when nothing was asked
+            return Answer("clarify", text, text, "What would you like to know? Please ask the whole question.")
 
         with timer.stage("correction"):
             corr = self.corrector.correct(question)
@@ -98,6 +114,19 @@ class Analyst:
             extra = [(prev.source, t) for t in prev.tables] if prev else []
             matched = [c for m in corr.matches for c in m.columns]
             named = self.named_sources(text)  # what the USER said this turn, not our own question
+            if asked_sources and not named:  # the reply to "which database?"
+                named = set(self._pick_source(text, asked_sources))
+            value, shared = self._shared_value_sources(corr)
+            if shared and not named:  # 'Canada' is in chinook AND sakila: never guess which one
+                if prev and prev.source in shared:
+                    named = {prev.source}                     # stay with the one we are talking about
+                elif len(pointed := self._pointed_by_table_words(q, shared)) == 1:
+                    named = set(pointed)                      # 'film rentals' -> only sakila has those tables
+                elif not was_clarification:
+                    ask = (f"{value} is in more than one database: {', '.join(shared[:-1])} and {shared[-1]}. "
+                           "Which one do you mean?")
+                    conv.pending = Pending(question=q, ask=ask, sources=shared)
+                    return self._done(Answer("clarify", text, q, ask, corr), timer)
             cands = self.retriever.search(q, matched, extra, only_sources=named or None)
             if prev and prev.source in self.sources and (not named or prev.source in named):
                 cands.setdefault(prev.source, [])
@@ -115,20 +144,31 @@ class Analyst:
         base = dict(correction=corr, candidates=cands, assumptions=plan.get("assumptions", ""),
                     is_followup=bool(plan.get("is_followup")))
 
-        if plan["intent"] == "refuse" and plan.get("refusal_type") == "not_in_data":
+        # a question that names values from the data is not off-topic: it was probably misheard
+        misheard = plan.get("refusal_type") == "off_topic" and bool(corr.matches)
+        if plan["intent"] == "refuse" and (plan.get("refusal_type") == "not_in_data" or misheard):
             plan = {**plan, "intent": "clarify", "clarification_question": self._not_found_question(corr, plan)}
         if plan["intent"] == "refuse":
             reason = plan.get("refusal_reason") or "I can't help with that request."
             return self._done(Answer("refuse", text, q, reason, blocked_by="llm", **base), timer)
+        if plan["intent"] == "answer":  # SQL that filters on a word we know is NOT in the data -> ask
+            sql_l = (plan.get("sql") or "").lower()
+            for s in corr.suggestions:
+                literal = rf"'[^']*\b{re.escape(s['heard'].lower())}\b[^']*'"
+                if re.search(literal, sql_l) and not any(o.lower() in sql_l for o in s["options"]):
+                    plan = {**plan, "intent": "clarify", "clarification_question": self._not_found_question(corr, {})}
+                    break
         if plan["intent"] == "clarify" and plan.get("clarification_question"):
             ask = plan["clarification_question"]
+            if corr.suggestions:  # we have concrete matches: ask about them, best first, so 'yes' is exact
+                ask = self._not_found_question(corr, plan)
             conv.pending = Pending(question=q, ask=ask)
             for s in corr.suggestions:  # "Did you mean Led Zeppelin?" -> a "yes" picks that value
                 offered = [o for o in s["options"] if o.lower() in ask.lower()]
                 if offered and s["heard"] in q:
                     conv.pending.options, conv.pending.heard = offered, s["heard"]
                     break
-            return self._done(Answer("clarify", text, q, plan["clarification_question"], **base), timer)
+            return self._done(Answer("clarify", text, q, ask, **base), timer)
 
         source = self.sources.get(plan.get("source", ""))
         if source is None:
@@ -152,6 +192,8 @@ class Analyst:
                                              source=source.name, dialect=source.dialect, sql=sql,
                                              blocked_by=f"guard: {e}", **base), timer)
                 problem = f"The query was rejected before running: {e}"
+            if problem is None and attempt < SETTINGS.max_repairs:
+                problem = bad_join(g.sql, source.dialect, prof["relationships"])
             if problem is None:
                 try:
                     with timer.stage("execute"):
@@ -185,6 +227,34 @@ class Analyst:
                                  facts=fx, **base), timer)
 
     # ------------------------------------------------------------ helpers
+    @staticmethod
+    def _shared_value_sources(corr: CorrectionResult) -> tuple[str, list[str]]:
+        """The databases that hold ALL recognised values, when that is more than one."""
+        common = None
+        for m in corr.matches:
+            srcs = set(c.split(".")[0] for c in m.columns)
+            common = srcs if common is None else common & srcs
+        if not common or len(common) < 2:
+            return "", []
+        value = next(m.value for m in corr.matches if common <= {c.split(".")[0] for c in m.columns})
+        return value, sorted(common)
+
+    def _pointed_by_table_words(self, text: str, srcs: list[str]) -> list[str]:
+        """Sources with a table named by a word of the question that the other sources lack."""
+        def keys(x):  # 'invoice' / 'invoices', 'store' / 'stores' -> the same key
+            return {w.rstrip("e") for w in _tokens(x)}
+        words = keys(text)
+        hits = {s: words & {w for t in self.profiles[s]["tables"]
+                            for w in keys(re.sub(r"([a-z])([A-Z])", r"\1 \2", t))} for s in srcs}
+        return [s for s in srcs if hits[s] - set().union(*(hits[o] for o in srcs if o != s))]
+
+    def _pick_source(self, reply: str, srcs: list[str]) -> list[str]:
+        """'sakila' / 'the sequila one' / 'the film data' -> the source the user chose."""
+        words = re.findall(r"[a-z0-9]+", reply.lower())
+        by_name = [s for s in srcs if any(fuzz.ratio(w, n) >= 75
+                                          for n in re.findall(r"[a-z0-9]+", s.lower()) for w in words)]
+        return by_name if len(by_name) == 1 else self._pointed_by_table_words(reply, srcs)
+
     def named_sources(self, text: str) -> set[str]:
         """Sources the user mentions by name ("in the olist data", "use chinook")."""
         words = set(re.findall(r"[a-z0-9]+", text.lower()))
@@ -195,11 +265,13 @@ class Analyst:
         """The planner said a name is not in the data: ask instead of refusing."""
         if corr.suggestions:
             s = corr.suggestions[0]
-            opts = s["options"]
+            opts = [o.title() if o.isupper() else o for o in s["options"]]  # 'GUINESS' -> 'Guiness'
             said = opts[0] if len(opts) == 1 else ", ".join(opts[:-1]) + " or " + opts[-1]
             return f"I couldn't find \"{s['heard']}\". Did you mean {said}?"
         if plan.get("clarification_question"):
             return plan["clarification_question"]
+        if plan.get("refusal_type") == "off_topic":
+            return "Sorry, I didn't quite catch that. Could you say the question again?"
         reason = (plan.get("refusal_reason") or "").rstrip(".")
         return ((reason + ". ") if reason else "I couldn't find that in the data. ") + \
             "Could you rephrase the question, or say the name again?"
@@ -219,7 +291,7 @@ class Analyst:
             parts.append("Other connected sources (not shown in detail): " + "; ".join(others))
         if corr.matches:
             parts.append("Recognised values (exact database spellings):\n" + "\n".join(
-                f"- '{m.value}' found in {', '.join(m.columns[:3])}"
+                f"- '{m.value}' found in {', '.join(_per_source(m.columns))}"
                 + (f" (other spellings of the same value in the data: {', '.join(repr(v) for v in m.variants[:4])}"
                    " - include them in the filter)" if m.variants else "")
                 for m in corr.matches))

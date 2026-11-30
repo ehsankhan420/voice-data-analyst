@@ -138,6 +138,19 @@ convention, a default LIMIT for "top" lists, and that columns marked as personal
 listed. The output is constrained by a JSON schema, so it always parses. If the planner says the
 data does not contain something (`not_in_data` / `off_topic`), it gets **one second look with the
 full schema** of every source with ≤ 40 tables, in case retrieval missed the right table.
+If it still says "off topic" although the question contains values found in the data, the
+transcript was most likely misheard, so the user is asked to say it again instead of being refused.
+A bare "yes" or "no" when nothing was asked gets "What would you like to know?".
+**Several databases.** When every recognised value of a question exists in more than one connected
+source ("Canada" is in Chinook and in Sakila), the system never guesses: it stays with the source of
+the previous turn if that one holds the value; otherwise it uses a table named only in one source
+("film rentals" → Sakila); otherwise it asks "Canada is in more than one database: chinook and
+sakila. Which one do you mean?" and the reply ("sakila", or "the film rental one") picks the source.
+When the corrector has concrete matches for an unknown word, the system writes the "Did you mean…?"
+question itself, best match first, and values from the same table as the other recognised names come
+first ("penelope gines" → the actor Guiness, not a city in another database). Before a query runs, a
+JOIN between two tables with a known key that uses other columns (`country.country_id = city.city_id`)
+is sent to repair.
 
 Rules added because of observed errors:
 - *revenue* is summed from transaction or line-item tables, not catalog prices;

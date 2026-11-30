@@ -192,13 +192,17 @@ class Corrector:
         named = {m.value for m in result.matches}
         for i, (w, _, _) in enumerate(words):  # rare words that matched nothing above
             if i not in taken and len(result.suggestions) < 2:
-                sug = self._suggest(w)
-                if sug and not named & set(sug["options"]):  # already named in the question
+                sug = self._suggest(w, [c for m in result.matches for c in m.columns])
+                # best match already named in the question -> nothing to ask; else drop only named ones
+                if sug and sug["options"][0] not in named:
+                    sug["options"] = [o for o in sug["options"] if o not in named]
                     result.suggestions.append(sug)
         return result
 
-    def _suggest(self, word: str) -> dict | None:
-        """Values that contain a word close to `word` ("zepelin" -> "Led Zeppelin")."""
+    def _suggest(self, word: str, context: list[str] = ()) -> dict | None:
+        """Values that contain a word close to `word` ("zepelin" -> "Led Zeppelin"). `context`: columns
+        of the values recognised in the same question; values from the same table/database come first
+        ('penelope gines' -> the actor GUINESS, not the city 'dona ines' from another database)."""
         tok = normalize(word)
         if len(tok) < MIN_UNIGRAM_LEN or " " in tok or tok.isdigit() or self._is_common(tok):
             return None
@@ -211,8 +215,18 @@ class Corrector:
                 scored[k] = max(scored.get(k, 0), s)
         if not scored:
             return None
+        tables = {c.rsplit(".", 1)[0] for c in context}
+        sources = {c.split(".")[0] for c in context}
+
+        def near(k):  # 2 = same table as a recognised value, 1 = same database, 0 = elsewhere
+            cols = self.entries[k]["columns"]
+            if any(c.rsplit(".", 1)[0] in tables for c in cols):
+                return 2
+            return 1 if any(c.split(".")[0] in sources for c in cols) else 0
+        if sources and any(near(k) for k in scored):
+            scored = {k: v for k, v in scored.items() if near(k)}  # stay in the database being talked about
         # closest word first, then the shortest value (the bare name before longer titles)
-        best = sorted(scored, key=lambda k: (-scored[k], len(k)))[:MAX_SUGGESTIONS]
+        best = sorted(scored, key=lambda k: (-near(k), -scored[k], len(k)))[:MAX_SUGGESTIONS]
         return {"heard": word, "options": [self.entries[k]["value"] for k in best],
                 "columns": list(dict.fromkeys(c for k in best for c in self.entries[k]["columns"]))}
 
@@ -220,6 +234,8 @@ class Corrector:
         """Dirty data holds misspelled copies of a value ('belo horizont', 'sao paluo'). Return the
         most widely used spelling (found in the most columns) and the other spellings as variants."""
         near = [k for k, _, _ in process.extract(key, self.keys, scorer=fuzz.ratio, limit=6, score_cutoff=88)]
+        # a misspelled copy sits in the same column; 'canaa' (a city) is not a spelling of 'canada'
+        near = [k for k in near if k == key or set(self.entries[k]["columns"]) & set(self.entries[key]["columns"])]
         main = max(near or [key], key=lambda k: (len(set(self.entries[k]["columns"])), k == key))
         return main, [self.entries[k]["value"] for k in near if k != main]
 
