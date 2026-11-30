@@ -233,3 +233,49 @@ _run 2026-11-30 17:27_
 | northwind |           8 |         6 |                 8 |            8 |             0 |           0 |
 
 **Overall execution accuracy: 75.0% strict, 100.0% lenient**, source routing accuracy: 100.0%
+
+## Domain-word accuracy before vs after correction
+_run 2026-11-30 19:32_
+
+All voices together:
+
+| condition                    |   mean_wer | entity_accuracy   | + recovered by asking   |
+|:-----------------------------|-----------:|:------------------|:------------------------|
+| raw_asr                      |      0.152 | 45.8%             | 45.8%                   |
+| raw_asr+correction           |      0.092 | 71.4%             | 72.0%                   |
+| hotwords                     |      0.139 | 47.0%             | 47.0%                   |
+| hotwords+correction (system) |      0.078 | 75.6%             | 76.2%                   |
+
+By database:
+
+| source   | condition                    |   mean_wer | entity_accuracy   | + recovered by asking   |
+|:---------|:-----------------------------|-----------:|:------------------|:------------------------|
+| chinook  | raw_asr                      |      0.066 | 77.5%             | 77.5%                   |
+| chinook  | raw_asr+correction           |      0.028 | 92.5%             | 92.5%                   |
+| chinook  | hotwords                     |      0.068 | 76.2%             | 76.2%                   |
+| chinook  | hotwords+correction (system) |      0.028 | 91.2%             | 91.2%                   |
+| olist    | raw_asr                      |      0.237 | 17.0%             | 17.0%                   |
+| olist    | raw_asr+correction           |      0.155 | 52.3%             | 53.4%                   |
+| olist    | hotwords                     |      0.21  | 20.5%             | 20.5%                   |
+| olist    | hotwords+correction (system) |      0.128 | 61.4%             | 62.5%                   |
+
+By audio set (voice):
+
+| set                 | condition                    |   mean_wer | entity_accuracy   | + recovered by asking   |
+|:--------------------|:-----------------------------|-----------:|:------------------|:------------------------|
+| en_US-amy-medium    | raw_asr                      |      0.125 | 47.6%             | 47.6%                   |
+| en_US-amy-medium    | raw_asr+correction           |      0.085 | 69.0%             | 71.4%                   |
+| en_US-amy-medium    | hotwords                     |      0.116 | 50.0%             | 50.0%                   |
+| en_US-amy-medium    | hotwords+correction (system) |      0.079 | 69.0%             | 71.4%                   |
+| en_US-joe-medium    | raw_asr                      |      0.168 | 45.2%             | 45.2%                   |
+| en_US-joe-medium    | raw_asr+correction           |      0.115 | 64.3%             | 64.3%                   |
+| en_US-joe-medium    | hotwords                     |      0.151 | 42.9%             | 42.9%                   |
+| en_US-joe-medium    | hotwords+correction (system) |      0.087 | 73.8%             | 73.8%                   |
+| en_US-lessac-medium | raw_asr                      |      0.16  | 45.2%             | 45.2%                   |
+| en_US-lessac-medium | raw_asr+correction           |      0.104 | 71.4%             | 71.4%                   |
+| en_US-lessac-medium | hotwords                     |      0.149 | 47.6%             | 47.6%                   |
+| en_US-lessac-medium | hotwords+correction (system) |      0.077 | 81.0%             | 81.0%                   |
+| en_US-ryan-medium   | raw_asr                      |      0.153 | 45.2%             | 45.2%                   |
+| en_US-ryan-medium   | raw_asr+correction           |      0.063 | 81.0%             | 81.0%                   |
+| en_US-ryan-medium   | hotwords                     |      0.14  | 47.6%             | 47.6%                   |
+| en_US-ryan-medium   | hotwords+correction (system) |      0.07  | 78.6%             | 78.6%                   |

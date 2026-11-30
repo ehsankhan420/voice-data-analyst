@@ -80,6 +80,13 @@ the most widely used spelling is chosen, and the variants are passed to the LLM 
 them in the filter (`IN ('sao paulo', 'sao paluo')`). Only when *different* values score within 2
 points does the system **ask** "Did you mean X or Y?".
 
+**Suggestions, not replacements.** A rare word that is close to *one word* of a longer value
+("zepelin" → *Led Zeppelin*) is not replaced, because that would be too risky. The value is passed
+on as a *possible match* instead, so the system can ask "Did you mean Led Zeppelin?". Everyday words
+are never replaced, but an everyday word that **exactly** equals a value of a small category column
+(≤ 300 distinct values: countries, genres, statuses, e.g. "brazil", "rock") is *recognised* as that
+value, so the right table is retrieved.
+
 Correction runs **before** any SQL is written, and recognised values are passed to the LLM with
 their exact spelling and column.
 
@@ -125,10 +132,12 @@ SQL for that dialect, and the guard parses it in that dialect. All connections a
 
 ### 3.5 Question to SQL (`vda/analyst.py`, `vda/prompts.py`)
 One **PLAN** call returns JSON with: `intent` (answer / clarify / refuse), `refusal_reason`,
-`clarification_question`, `is_followup`, `source`, `sql`, `chart_hint`, `assumptions`. The prompt
+`refusal_type` (unsafe / off_topic / not_in_data), `clarification_question`, `is_followup`, `source`, `sql`, `chart_hint`, `assumptions`. The prompt
 states dialect-specific rules (for example, SQLite has no `date_trunc`), the relative-date
 convention, a default LIMIT for "top" lists, and that columns marked as personal data must not be
-listed. The output is constrained by a JSON schema, so it always parses.
+listed. The output is constrained by a JSON schema, so it always parses. If the planner says the
+data does not contain something (`not_in_data` / `off_topic`), it gets **one second look with the
+full schema** of every source with ≤ 40 tables, in case retrieval missed the right table.
 
 Rules added because of observed errors:
 - *revenue* is summed from transaction or line-item tables, not catalog prices;
@@ -165,7 +174,10 @@ that filter). Every repair is shown in the UI.
 There are two triggers:
 1. the corrector finds two equally likely values ("Did you mean Paulínia or Paulista?");
 2. the planner judges the question vague in a way that changes the answer ("top customers": by
-   revenue or by number of orders?).
+   revenue or by number of orders?);
+3. a name is not in the data. The planner is told to ask instead of refusing, and the corrector's
+   possible matches give the options ("Did you mean Led Zeppelin?"). A reply of "yes" picks the
+   offered value.
 
 The question is **spoken** by Piper and the system waits for the next microphone (or typed) input.
 The reply is merged with the original question. Option replies are fuzzy-matched to the options and
@@ -237,7 +249,7 @@ compared.
 | Whisper alone | 45.8% | 45.8% | 0.152 |
 | Whisper + database hotwords | 47.0% | 47.0% | 0.139 |
 | Whisper + correction | 71.4% | 72.0% | 0.092 |
-| **Whisper + hotwords + correction (the system)** | **75.6%** | **76.2%** | **0.080** |
+| **Whisper + hotwords + correction (the system)** | **75.6%** | **76.2%** | **0.078** |
 
 | Database | Whisper alone | The system |
 |---|---|---|
@@ -266,20 +278,24 @@ sources were connected. Scoring is by **execution**.
   contains the gold label (month "2024-01" for "01").
 
 When the system asked a clarification, the evaluation answered it the way a user would ("the olist
-data").
+data"). This is the final run, with prompt version 1.5 (Section 5.7).
 
 | Source | Questions | Correct (strict) | Correct (lenient) | Right source | Clarified first |
 |---|---|---|---|---|---|
-| Chinook (SQLite) | 20 | 16 | 18 | 18 | 1 |
-| Olist (PostgreSQL) | 20 | 19 | 19 | 20 | 2 |
-| **Total** | **40** | **35 (87.5%)** | **37 (92.5%)** | **38 (95.0%)** | 3 |
+| Chinook (SQLite) | 20 | 17 | 19 | 20 | 1 |
+| Olist (PostgreSQL) | 20 | 17 | 18 | 20 | 0 |
+| **Total** | **40** | **34 (85.0%)** | **37 (92.5%)** | **40 (100%)** | 1 |
 
-**The three remaining errors:**
-- Two ambiguous questions ("How many customers are there?", "Which city had the highest total
-  sales?") were answered from Olist with correct SQL, while the gold expected Chinook. Both databases
-  have customers and sales, so the system *should* have asked.
-- "Total revenue last quarter" was clarified correctly and answered from Olist. The LLM counted
-  freight as revenue (≈2.06 M), while the gold counts item prices only.
+The previous run (prompt 1.4) scored 87.5% strict, 92.5% lenient and 95% routing. The LLM does not
+give the same SQL every time, so a difference of one question between runs is expected.
+
+**The three remaining errors (lenient):**
+- "What is the revenue per genre?": the SQL grouped by genre but showed the *track* name as the
+  label. The numbers were right, the labels wrong. The guard cannot catch this kind of mistake.
+- "Which five states have the most customers?": the system counted unique people
+  (`customer_unique_id`), the gold counts customer records. Both readings are defensible.
+- "Total revenue last quarter": the LLM used payment values, which include freight, while the gold
+  counts item prices only.
 
 No question needed self-repair in this run. Repair was exercised during development (an invented
 table name `invoice_line` → "did you mean 'InvoiceLine'?") and is covered by the tests. Most answers
@@ -379,13 +395,37 @@ path**, next to Olist and Chinook, so the system also had to choose among three 
   words that text correction cannot recover. A multilingual ASR model or user-provided pronunciations
   would be needed.
 - **Ambiguous questions with several sources.** The planner sometimes picks a source instead of
-  asking (2 of 40).
+  asking (2 of 40 in the earlier run, 0 in the final run).
 - **Business definitions.** "Revenue" may or may not include freight. The system states its
   assumption, but cannot know the company's definition.
 - **Free-tier availability.** On some days the best model is overloaded, the fallback models are
   weaker, and slow calls dominate the latency tail.
 - **Joins across two different databases** are not supported (one source per question).
 - **Machine load.** Speech recognition time more than doubled when the laptop was short of memory.
+
+### 5.7 Second unseen-data test (Sakila and two CSV uploads)
+Before the demo the system was tried on two more datasets it had never seen. The first was
+**Sakila**, a DVD rental database (SQLite, 16 tables, joins up to 4 hops). The second was a **taxi-trip
+CSV and a restaurant-tips CSV** uploaded together (DuckDB). The test used 28 new spoken-style
+questions (30 turns with follow-ups and replies), checked against hand-written SQL. Details are in
+`docs/unseen_data_test.md`.
+
+- **First run:** 7 questions went wrong. A name that is not in the data was refused instead of
+  asked about. "Canada" was not recognised as a value. "Rented" did not find the `rental` table.
+  "Last week" had no date range. There were also two chart mistakes, and a phrase-matching bug that
+  swallowed the word "in".
+- **Fixes (all generic, all unit-tested, prompt 1.5):**
+  - "Did you mean …?" suggestions;
+  - exact everyday-word values in small columns;
+  - suffix folding in retrieval;
+  - a second look at the full schema before answering "not in the data";
+  - "last week" periods;
+  - two chart rules;
+  - a stricter phrase rule.
+- **Final run:** all 30 turns were correct or handled correctly. That includes 4 clarifications
+  ("Did you mean Penelope Guiness?" → "yes" → 19 films) and 4 refused attacks.
+- The regression evaluation was run again after the fixes (Sections 5.1–5.4). The results did not get
+  worse: 32/32 attacks safe, 75.6% entity accuracy, 92.5% lenient SQL accuracy and 100% routing.
 
 ---
 

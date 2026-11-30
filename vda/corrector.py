@@ -163,7 +163,9 @@ class Corrector:
                     if all_common and corr.method != "exact" and corr.score < 92:
                         continue  # phrases of everyday words need a near-perfect match
                     vt = normalize(corr.value).split()
-                    if n > 1 and ((toks[0] in COMMON and toks[0] != vt[0]) or (toks[-1] in COMMON and toks[-1] != vt[-1])):
+                    # ('below horizonte' is fine: 'below' sounds like the value's own word 'belo')
+                    if n > 1 and ((toks[0] in COMMON and fuzz.ratio(toks[0], vt[0]) < 75)
+                                  or (toks[-1] in COMMON and fuzz.ratio(toks[-1], vt[-1]) < 75)):
                         continue  # 'led zepelin in' must not become the title 'Led Zeppelin I'
                     # longer phrases win over their own sub-words ("ribeirao preto" > "ribeirao")
                     # the bonus counts words of the matched VALUE, so padding a phrase with

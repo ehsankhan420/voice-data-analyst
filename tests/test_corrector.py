@@ -80,3 +80,7 @@ def test_phrase_edge_word_must_be_in_the_value(shop_db):
 
 def test_word_close_to_a_schema_word_is_not_suggested(shop_db):
     assert corrector(shop_db).correct("most ordered categories").suggestions == []
+
+
+def test_misheard_edge_word_that_sounds_like_the_value(shop_db):
+    assert "belo horizonte" in corrector(shop_db).correct("customers who live in below horizonte").text

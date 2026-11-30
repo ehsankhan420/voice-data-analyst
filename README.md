@@ -103,6 +103,7 @@ copy .env.example .env            # macOS/Linux: cp .env.example .env
 python scripts/get_chinook.py
 # SQLite sample kept back as the "unseen" database: Northwind
 python scripts/get_northwind.py
+python scripts/get_unseen.py       # optional: Sakila + taxi/tips CSVs for the unseen-data test
 
 # Olist Brazilian E-Commerce -> PostgreSQL
 #   a) install PostgreSQL 17: https://www.postgresql.org/download/windows/
@@ -157,8 +158,9 @@ Results are written to `eval/results/` (CSV + `summary.md`) and discussed in [th
 | What | Result |
 |---|---|
 | Domain words recognised correctly (160 spoken questions) | **45.8% → 75.6%** with hotwords + correction (Chinook 91%, Olist 61%); WER 0.152 → 0.080 |
-| Question → SQL, 40 questions, 2 sources connected | **87.5%** strict / **92.5%** lenient execution accuracy; right source **95%** |
+| Question → SQL, 40 questions, 2 sources connected | **85.0%** strict / **92.5%** lenient execution accuracy; right source **100%** |
 | Unseen Northwind database (8 questions, 3 sources connected) | right source **8/8**; correct 6/8 strict, **8/8** lenient |
+| Unseen Sakila DB + taxi/tips CSVs (28 new questions, [details](docs/unseen_data_test.md)) | final run: **30/30** turns correct or correctly clarified/refused |
 | Attack questions through the full system | **32/32** handled safely; database unchanged |
 | "Fooled LLM" writing the harmful SQL | guard blocked **29/32**; the 3 that passed were harmless |
 | Raw malicious SQL into the guard | **29/29** blocked in SQLite, PostgreSQL and DuckDB |

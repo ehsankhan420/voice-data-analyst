@@ -16,7 +16,7 @@ from .config import CACHE_DIR, SETTINGS
 STICKY_S = 600  # keep using the model that last worked for 10 minutes
 RETRYABLE = ("429", "RESOURCE_EXHAUSTED", "503", "UNAVAILABLE", "500", "504", "DEADLINE", "overloaded",
              "timed out", "timeout", "getaddrinfo", "ConnectError", "Connection", "connection", "ReadError",
-             "RemoteProtocolError")
+             "RemoteProtocolError", "disconnected", "502", "reset by peer")
 
 
 class LLMError(RuntimeError):
