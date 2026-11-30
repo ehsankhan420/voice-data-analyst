@@ -34,6 +34,7 @@ with st.sidebar:
         c1.markdown(f"**{name}** · `{src.kind}`  \n{len(prof['tables'])} tables · {src.url}")
         if c2.button("✕", key=f"rm_{name}", help="Disconnect"):
             analyst.remove_source(name)
+            ss.conv = Conversation()  # the data changed: don't carry the old conversation over
             st.rerun()
 
     with st.expander("➕ Connect a database", expanded=not analyst.sources):
@@ -44,6 +45,7 @@ with st.sidebar:
                 bar = st.progress(0.0, "connecting")
                 analyst.add_source(connect(spec), progress=lambda p, m: bar.progress(p, m))
                 bar.empty()
+                ss.conv = Conversation()  # new data: the next question starts fresh, not as a follow-up
                 st.rerun()
             except Exception as e:
                 st.error(f"Could not connect: {e}")
@@ -63,6 +65,7 @@ with st.sidebar:
                 for p in paths:
                     if p.suffix.lower() != ".csv":
                         analyst.add_source(connect(str(p)))
+                ss.conv = Conversation()  # new data: the next question starts fresh, not as a follow-up
                 st.rerun()
             except Exception as e:
                 st.error(f"Could not load: {e}")

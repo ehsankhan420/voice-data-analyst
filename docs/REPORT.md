@@ -146,6 +146,8 @@ source ("Canada" is in Chinook and in Sakila), the system never guesses: it stay
 the previous turn if that one holds the value; otherwise it uses a table named only in one source
 ("film rentals" → Sakila); otherwise it asks "Canada is in more than one database: chinook and
 sakila. Which one do you mean?" and the reply ("sakila", or "the film rental one") picks the source.
+Connecting or removing a source starts a new conversation, so an old turn cannot pull a question
+about newly connected data back to the previous database.
 When the corrector has concrete matches for an unknown word, the system writes the "Did you mean…?"
 question itself, best match first, and values from the same table as the other recognised names come
 first ("penelope gines" → the actor Guiness, not a city in another database). Before a query runs, a
