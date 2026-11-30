@@ -12,8 +12,11 @@ MAX_SERIES = 8
 
 def _is_time(df: pd.DataFrame, col) -> bool:
     s = df[col]
-    if pd.api.types.is_datetime64_any_dtype(s) or TIME_NAME.search(str(col)):
+    if pd.api.types.is_datetime64_any_dtype(s):
         return True
+    if TIME_NAME.search(str(col)) and pd.api.types.is_numeric_dtype(s):
+        return True  # year = 2018, month = 3
+    # a column NAMED 'day' that holds 'Sat', 'Sun' is a category, not a time axis
     return bool(len(s)) and s.astype(str).str.match(TIME_VALUE).mean() > 0.8
 
 
@@ -30,6 +33,10 @@ def describe(df: pd.DataFrame) -> dict:
     labels = [c for c in df.columns if c not in numeric] + time_nums
     times = [c for c in labels if _is_time(df, c)]
     label = times[0] if times else (labels[0] if labels else (ids[0] if ids and values else None))
+    if label is None and len(values) >= 2 and len(df) <= 30:
+        first = df[values[0]]  # store 1, store 2 ... a small unique whole-number column is a label
+        if first.is_unique and (first.dropna() % 1 == 0).all():
+            label, values = values[0], values[1:]
     others = [c for c in labels if c != label]
     series = others[0] if others and df[others[0]].nunique() > 1 else None
     return {"label": label, "series": series, "values": values, "is_time": bool(times)}
@@ -41,7 +48,7 @@ def choose(df: pd.DataFrame, hint: str = "auto") -> tuple[str, object]:
         return "table", None
     d = describe(df)
     label, series, values = d["label"], d["series"], d["values"]
-    if df.shape == (1, 1) or (len(df) == 1 and values and label is None):
+    if df.shape == (1, 1) or (len(df) == 1 and values):  # one row: a single number to show
         return "metric", None
     if not values:
         return "table", None

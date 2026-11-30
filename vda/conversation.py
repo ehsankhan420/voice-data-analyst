@@ -2,7 +2,11 @@
 for the answer to a clarification question."""
 from dataclasses import dataclass, field
 
+import re
+
 from rapidfuzz import fuzz, process
+
+YES = re.compile(r"^(yes|yeah|yep|yup|sure|correct|right|exactly|that's right|that one|ok|okay)\b", re.I)
 
 
 @dataclass
@@ -39,6 +43,8 @@ class Conversation:
             return reply, False
         self.pending = None
         if p.options:  # "Did you mean X or Y?" -> substitute the chosen value
+            if p.heard and YES.match(reply.strip()):
+                return p.question.replace(p.heard, p.options[0], 1), True
             best = process.extractOne(reply, p.options, scorer=fuzz.WRatio)
             if best and best[1] >= 70:
                 return p.question.replace(p.heard, best[0]), True

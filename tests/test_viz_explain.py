@@ -57,3 +57,10 @@ def test_slow_llm_falls_back_to_template(monkeypatch):
             return {"speech": "late"}
     speech, fx = explain.speak(Slow(), "q", pd.DataFrame({"n": [7]}), "")
     assert speech == "The answer is 7." and fx["speech_by"] == "template"
+
+
+def test_small_unique_number_column_is_a_label_not_a_scatter():
+    from vda.viz import choose
+    import pandas as pd
+    kind, _ = choose(pd.DataFrame({"store": [2, 1], "revenue": [33726.77, 33679.79]}))
+    assert kind == "bar"

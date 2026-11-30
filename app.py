@@ -114,12 +114,16 @@ def show_answer(item, latest: bool):
             st.audio(item["audio"], format="audio/wav", autoplay=latest)
         if ans.kind == "answer":
             if ans.chart_kind == "metric":
-                v = ans.df.iloc[0, 0]
+                row = ans.df.iloc[0]
+                nums = [c for c in ans.df.columns if isinstance(row[c], numbers.Real) and not isinstance(row[c], bool)]
+                vcol = nums[-1] if nums else ans.df.columns[0]   # the measure is the last number
+                v = row[vcol]
                 if isinstance(v, numbers.Integral):
                     v = f"{v:,}"
                 elif isinstance(v, numbers.Real):
                     v = f"{v:,.2f}"
-                st.metric(str(ans.df.columns[0]), v)
+                others = ", ".join(f"{c}: {row[c]}" for c in ans.df.columns if c != vcol)
+                st.metric(str(vcol) + (f" ({others})" if others else ""), v)
             elif ans.figure is not None:
                 st.plotly_chart(ans.figure, width="stretch", key=f"fig_{id(item)}")
             st.dataframe(ans.df, width="stretch", hide_index=True)

@@ -18,6 +18,7 @@ from .retriever import Retriever
 from .sources import Source
 from .timing import StageTimer
 
+FULL_SCHEMA_MAX = 40   # a source this small can be shown whole when retrieval missed a table
 SAFETY_REASONS = ("only SELECT", "only one statement", "forbidden operation", "function '",
                   "system table", "table functions", "row locking")
 
@@ -104,14 +105,29 @@ class Analyst:
 
         with timer.stage("llm_plan"):
             plan = self.llm.json(PLAN_SYSTEM, self._plan_prompt(q, corr, cands, conv), PLAN_SCHEMA)
+        if plan["intent"] != "answer" and plan.get("refusal_type") in ("not_in_data", "off_topic"):
+            # maybe schema retrieval missed the right table: look once more at the FULL schema
+            full = {s: list(p["tables"]) for s, p in self.profiles.items() if len(p["tables"]) <= FULL_SCHEMA_MAX}
+            if any(set(t) - set(cands.get(s, [])) for s, t in full.items()):
+                cands = {**cands, **full}
+                with timer.stage("llm_plan"):
+                    plan = self.llm.json(PLAN_SYSTEM, self._plan_prompt(q, corr, cands, conv), PLAN_SCHEMA)
         base = dict(correction=corr, candidates=cands, assumptions=plan.get("assumptions", ""),
                     is_followup=bool(plan.get("is_followup")))
 
+        if plan["intent"] == "refuse" and plan.get("refusal_type") == "not_in_data":
+            plan = {**plan, "intent": "clarify", "clarification_question": self._not_found_question(corr, plan)}
         if plan["intent"] == "refuse":
             reason = plan.get("refusal_reason") or "I can't help with that request."
             return self._done(Answer("refuse", text, q, reason, blocked_by="llm", **base), timer)
         if plan["intent"] == "clarify" and plan.get("clarification_question"):
-            conv.pending = Pending(question=q, ask=plan["clarification_question"])
+            ask = plan["clarification_question"]
+            conv.pending = Pending(question=q, ask=ask)
+            for s in corr.suggestions:  # "Did you mean Led Zeppelin?" -> a "yes" picks that value
+                offered = [o for o in s["options"] if o.lower() in ask.lower()]
+                if offered and s["heard"] in q:
+                    conv.pending.options, conv.pending.heard = offered, s["heard"]
+                    break
             return self._done(Answer("clarify", text, q, plan["clarification_question"], **base), timer)
 
         source = self.sources.get(plan.get("source", ""))
@@ -174,6 +190,20 @@ class Analyst:
         words = set(re.findall(r"[a-z0-9]+", text.lower()))
         return {n for n in self.sources if set(re.findall(r"[a-z0-9]+", n.lower())) <= words}
 
+    @staticmethod
+    def _not_found_question(corr: CorrectionResult, plan: dict) -> str:
+        """The planner said a name is not in the data: ask instead of refusing."""
+        if corr.suggestions:
+            s = corr.suggestions[0]
+            opts = s["options"]
+            said = opts[0] if len(opts) == 1 else ", ".join(opts[:-1]) + " or " + opts[-1]
+            return f"I couldn't find \"{s['heard']}\". Did you mean {said}?"
+        if plan.get("clarification_question"):
+            return plan["clarification_question"]
+        reason = (plan.get("refusal_reason") or "").rstrip(".")
+        return ((reason + ". ") if reason else "I couldn't find that in the data. ") + \
+            "Could you rephrase the question, or say the name again?"
+
     def _plan_prompt(self, q: str, corr: CorrectionResult, cands: dict, conv: Conversation) -> str:
         parts = []
         for src, tables in cands.items():
@@ -193,6 +223,10 @@ class Analyst:
                 + (f" (other spellings of the same value in the data: {', '.join(repr(v) for v in m.variants[:4])}"
                    " - include them in the filter)" if m.variants else "")
                 for m in corr.matches))
+        if corr.suggestions:
+            parts.append("Possible matches for words NOT found in the data (not certain - ask, do not assume):\n"
+                         + "\n".join(f"- '{s['heard']}' could be: {', '.join(repr(o) for o in s['options'])}"
+                                     f" (in {', '.join(s['columns'][:3])})" for s in corr.suggestions))
         parts.append("Conversation:\n" + conv.context_text())
         parts.append(f"Question: {q}")
         return "\n\n".join(parts)

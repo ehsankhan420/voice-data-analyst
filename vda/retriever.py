@@ -33,7 +33,15 @@ def _embedder():
 
 def _tokens(text: str) -> list[str]:
     words = re.findall(r"[a-z0-9]+", text.lower().replace("_", " "))
-    return [w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words]  # crude plural folding
+    return [_stem(w) for w in words]
+
+
+def _stem(w: str) -> str:
+    """Crude suffix folding so 'rented' / 'rental' / 'rentals' all match 'rent'."""
+    for suf in ("ings", "ing", "als", "al", "ed", "es", "s"):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: -len(suf)]
+    return w
 
 
 @dataclass

@@ -256,12 +256,15 @@ def reference_periods(latest: str | None) -> str:
     lq_start = dt.date(lq_end.year, 3 * ((lq_end.month - 1) // 3) + 1, 1)
     lq = (lq_end.month - 1) // 3 + 1
     year_ago = d - dt.timedelta(days=365)  # (safe on 29 February)
+    week_start = d - dt.timedelta(days=d.weekday())  # Monday of the latest week
     return (f"latest date {d} (treat as 'today'); "
             f"last month = {last_month_end.replace(day=1)} to {last_month_end}; "
             f"last quarter = Q{lq} {lq_end.year}: {lq_start} to {lq_end}; "
             f"this year so far = {d.year}-01-01 to {d}; last year = {d.year - 1}-01-01 to {d.year - 1}-12-31; "
             f"last 12 months = {year_ago + dt.timedelta(days=1)} to {d}; "
-            f"last 30 days = {d - dt.timedelta(days=29)} to {d}")
+            f"last 30 days = {d - dt.timedelta(days=29)} to {d}; "
+            f"last week = {week_start - dt.timedelta(days=7)} to {week_start - dt.timedelta(days=1)} (Mon-Sun); "
+            f"this week = {week_start} to {d}; last 7 days = {d - dt.timedelta(days=6)} to {d}")
 
 
 # ---------------------------------------------------------------- text views

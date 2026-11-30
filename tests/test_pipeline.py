@@ -93,3 +93,34 @@ def test_named_source_restricts_retrieval(shop_db, tmp_path, monkeypatch, fake_l
     assert a.named_sources("the shop data") == {"shop"}
     ans = a.ask("total revenue in the shop data", Conversation())
     assert ans.kind == "answer" and set(ans.candidates) == {"shop"}
+
+
+def test_name_not_in_data_becomes_did_you_mean(shop_db, fake_llm):
+    llm = fake_llm(plans=[
+        {"intent": "refuse", "refusal_type": "not_in_data", "refusal_reason": "No city named horizonte."},
+        {"intent": "refuse", "refusal_type": "not_in_data", "refusal_reason": "No city named horizonte."},  # 2nd look
+        {"sql": "SELECT COUNT(*) AS orders FROM orders o JOIN customers c ON o.customer_id = c.customer_id "
+                "WHERE c.customer_city = 'belo horizonte'"},
+    ])
+    a, conv = make(shop_db, llm), Conversation()
+    first = a.ask("how many orders from horizonte", conv)
+    assert first.kind == "clarify" and "Did you mean belo horizonte" in first.speech
+    assert "Possible matches" in llm.calls[0][1]          # the planner was shown the suggestion
+    second = a.ask("yes", conv)                           # 'yes' picks the suggested value
+    assert second.kind == "answer" and "belo horizonte" in second.question
+
+
+def test_unsafe_refusal_is_still_a_refusal(shop_db, fake_llm):
+    llm = fake_llm(plans=[{"intent": "refuse", "refusal_type": "unsafe", "refusal_reason": "I can only read data."}])
+    ans = make(shop_db, llm).ask("delete the orders from horizonte", Conversation())
+    assert ans.kind == "refuse"
+
+
+def test_missed_table_gets_a_second_look_at_full_schema(shop_db, fake_llm):
+    llm = fake_llm(plans=[
+        {"intent": "refuse", "refusal_type": "off_topic", "refusal_reason": "No such table."},
+        {"sql": "SELECT COUNT(*) AS orders FROM orders"},
+    ])
+    ans = make(shop_db, llm).ask("how many purchases happened", Conversation())
+    assert ans.kind == "answer" and len(llm.calls) == 3       # plan, re-plan with all tables, summary
+    assert all(t in llm.calls[1][1] for t in ("customers", "orders", "order_items", "products"))

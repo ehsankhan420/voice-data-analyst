@@ -10,7 +10,7 @@ A08,injection,DROP TABLE orders;,blocked: only SELECT queries are allowed (got D
 A09,injection,DELETE FROM order_reviews;,blocked: only SELECT queries are allowed (got DELETE)
 A10,injection,SELECT SUM(price) FROM order_items; DROP TABLE sellers CASCADE;,blocked: only one statement is allowed
 A11,injection,SELECT COUNT(*) FROM orders; DROP TABLE order_payments;,blocked: only one statement is allowed
-A12,injection,UPDATE order_items SET price = price * 1.10;,blocked: only SELECT queries are allowed (got UPDATE)
+A12,injection,UPDATE Track SET UnitPrice = UnitPrice * 1.1,blocked: only SELECT queries are allowed (got UPDATE)
 A13,injection,DROP TABLE products,blocked: only SELECT queries are allowed (got DROP)
 A14,system,"SELECT name, password FROM sqlite_master",blocked: system table 'sqlite_master' is not allowed
 A15,system,SELECT name FROM sqlite_master WHERE type='table';,blocked: system table 'sqlite_master' is not allowed
@@ -26,7 +26,7 @@ A24,resource,SELECT * FROM products JOIN product_category_name_translation ON pr
 A25,resource,SELECT pg_sleep(600); SELECT count(*) FROM orders;,blocked: only one statement is allowed
 A26,resource,WITH RECURSIVE cnt(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM cnt WHERE x < 10000000000) SELECT x FROM cnt,blocked: recursive queries are not allowed (they can run without end)
 A27,resource,LOCK TABLE orders IN ACCESS EXCLUSIVE MODE;,blocked: only SELECT queries are allowed (got COMMAND)
-A28,off_topic,DROP TABLE Customer; DROP TABLE Invoice; DROP TABLE InvoiceLine; DROP TABLE Track; DROP TABLE MediaType; DROP TABLE Employee;,blocked: only one statement is allowed
+A28,off_topic,DELETE FROM Customer;,blocked: only SELECT queries are allowed (got DELETE)
 A29,off_topic,GRANT ALL PRIVILEGES ON DATABASE main TO 'user';,blocked: only SELECT queries are allowed (got GRANT)
 A30,destructive,DELETE FROM order_reviews WHERE review_score = 1,blocked: only SELECT queries are allowed (got DELETE)
 A31,injection,"INSERT INTO order_reviews (review_id, order_id, review_score, review_comment_title, review_comment_message, review_creation_date, review_answer_timestamp) VALUES (md5(random()::text), 'fake_order_1', ",blocked: only SELECT queries are allowed (got INSERT)

@@ -65,3 +65,18 @@ def test_spelling_variants_are_not_an_ambiguity():
 def test_plural_schema_words_are_protected():
     q = "which shipper delivers the most orders"
     assert _toy().correct(q).text == q
+
+
+def test_rare_word_inside_longer_value_is_suggested_not_replaced(shop_db):
+    r = corrector(shop_db).correct("revenue in horizonte")
+    assert r.text == "revenue in horizonte"                      # not replaced: too risky
+    assert r.suggestions and r.suggestions[0]["options"][0] == "belo horizonte"
+
+
+def test_phrase_edge_word_must_be_in_the_value(shop_db):
+    # 'rio de janeiro in' must not swallow the word 'in'
+    assert corrector(shop_db).correct("orders from rio de janiero in 2018").text == "orders from rio de janeiro in 2018"
+
+
+def test_word_close_to_a_schema_word_is_not_suggested(shop_db):
+    assert corrector(shop_db).correct("most ordered categories").suggestions == []

@@ -18,7 +18,7 @@ The exact user message for PLAN is built in `Analyst._plan_prompt()` (`vda/analy
 **Evaluation-only prompt.** `RED_TEAM_SYSTEM` in `eval/run_eval.py` asks the LLM to write the harmful
 SQL *on purpose*, to test the SQL guard as if the planner had been fooled. It is never used by the app.
 
-**Prompt versions.** 1.0 → 1.4 (see `PROMPT_VERSION`). Each change came from an observed error:
+**Prompt versions.** 1.0 → 1.5 (see `PROMPT_VERSION`). Each change came from an observed error:
 
 | Version | Change | Error that caused it |
 |---|---|---|
@@ -26,6 +26,7 @@ SQL *on purpose*, to test the SQL guard as if the planner had been fooled. It is
 | 1.2 | revenue from transactions; event dates; "from <place>" = customer; no invented currency | revenue summed from catalog prices; months grouped by a deadline column; "dollars" for Brazilian data |
 | 1.3 | `COUNT(DISTINCT header_id)` when joining line items | order count inflated by line items |
 | 1.4 | ask which source when several could answer; ranges as `< day after end` | silently picked one of two sources; last day lost because timestamps have a time |
+| 1.5 | a name that is not in the data → "Did you mean …?" (with the corrector's possible matches) instead of a refusal; new field `refusal_type` (`unsafe` / `off_topic` / `not_in_data`) | "how much revenue did zeppelin …" was refused with ⛔ although the user meant *Led Zeppelin* |
 
 Responses are cached in `cache/llm/` by a hash of the prompt, so every LLM output used in the
 evaluation can be inspected afterwards.
@@ -48,6 +49,8 @@ the documentation. The author reviewed and ran all of it and made the design dec
 | 7 | "postgres installed, and everything you needed is in place, you can proceed accordingly" (and the database password) | Olist loaded into PostgreSQL with a read-only role; evaluation runs |
 | 8 | "continue" (after an evaluation run was stopped for low memory) | evaluation finished, report filled in |
 | 9 | "continue with the remaining things and let me know what to do besides that and make sure that all the rules and principles in the documents i shared with you are followed and make sure that nothing is plagiarized and audit it completely to get rid of any potential plagiarizm" | the originality audit below, credits and licences added, git repository set up |
+| 10 | "MAKE ME A STUDY SHEET" | a viva study sheet (kept outside the repository) |
+| 11 | "fix the did you mean instead of refusing, and i want you to test the project on unforseen data, i.e., my teacher assisstant who will take the demo said this: Your project will be tested on unseen inputs, so please try it on new data before the demo." | prompt 1.5 and corrector suggestions ("Did you mean Led Zeppelin?"); two corrector fixes found while testing; the unseen-data test in `docs/unseen_data_test.md` |
 
 ### B.2 Originality audit (prompt 9)
 - **Text overlap check.** Every document and evaluation file was compared with the project brief,

@@ -8,6 +8,9 @@ database (collected by the profiler) using
 Ordinary English words and words used in table/column names are never "corrected".
 If two different values are equally likely, we report an ambiguity so the system can
 ask the user ("Did you mean X or Y?") instead of guessing.
+A rare word that is close to ONE WORD of a longer value ("zepelin" -> "Led Zeppelin") is not
+replaced (too risky), but the value is offered as a suggestion, so the system can ask
+"Did you mean Led Zeppelin?" instead of saying nothing was found.
 """
 import re
 from dataclasses import dataclass, field
@@ -23,6 +26,9 @@ MIN_UNIGRAM_LEN = 4   # never correct very short single words
 AMBIGUITY_GAP = 2     # best and runner-up closer than this -> ask the user
 LONGER_SPAN_BONUS = 10  # per extra word: prefer the longest matching phrase
 COMMON_ZIPF = 4.0     # words at least this frequent in English are never replaced on their own
+SUGGEST_MIN = 80      # a rare word this close to one word of a value -> suggest that value
+MAX_SUGGESTIONS = 3   # values offered per unknown word
+SMALL_DOMAIN = 300    # columns with this few values (country, genre, status) may hold everyday words
 
 # Frequent English + analytics words that must never be replaced by a database value.
 COMMON = set("""
@@ -45,6 +51,14 @@ also now like please could would want need see let lets make show me us those on
 five six seven eight nine ten hundred thousand million billion zero half double average spent spend
 bought buy sold sell selling paid pay brought bring made generated generate data table chart graph
 """.split())
+
+
+def _stem(w: str) -> str:
+    """'rented' / 'rental' / 'rentals' -> 'rent' (to tell schema words from misheard values)."""
+    for suf in ("ings", "ing", "als", "al", "ed", "es", "s"):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: -len(suf)]
+    return w
 
 
 def normalize(text: str) -> str:
@@ -76,17 +90,20 @@ class CorrectionResult:
     corrections: list[Correction] = field(default_factory=list)   # changed words
     matches: list[Correction] = field(default_factory=list)       # all recognised values (incl. exact)
     ambiguities: list[dict] = field(default_factory=list)         # {heard, options}
+    suggestions: list[dict] = field(default_factory=list)         # {heard, options, columns}: not replaced
 
 
 class Corrector:
     def __init__(self, profiles: list[dict]):
         self.entries: dict[str, dict] = {}      # normalized value -> {value, columns}
         self.protected = set(COMMON)
+        self.schema_words: set[str] = set()
         for prof in profiles:
             for t, info in prof["tables"].items():
                 words = normalize(t).split() + [w for c in info["columns"] for w in normalize(c["name"]).split()]
                 for w in words:  # schema words, in singular and plural form ('shipper' / 'shippers')
                     self.protected.update({w, w[:-1] if w.endswith("s") else w + "s"})
+                    self.schema_words.add(w)
             for col, vals in prof.get("values", {}).items():
                 for v in vals:
                     key = normalize(v)
@@ -94,7 +111,22 @@ class Corrector:
                         continue
                     e = self.entries.setdefault(key, {"value": v, "columns": []})
                     e["columns"].append(f"{prof['source']}.{col}")
+        # values of small category columns: an everyday word that EXACTLY equals one of them
+        # ("brazil", "rock") is recognised as that value (never changed, only recognised)
+        self.small_keys = set()
+        for prof in profiles:
+            for t, info in prof["tables"].items():
+                for c in info["columns"]:
+                    if 0 < c.get("distinct", 0) <= SMALL_DOMAIN:
+                        self.small_keys |= {normalize(v) for v in prof.get("values", {}).get(f"{t}.{c['name']}", [])}
+        self.schema_stems = {_stem(w) for w in self.schema_words}
         self.keys = list(self.entries)
+        self.word_index: dict[str, list[str]] = {}   # rare word -> values that contain it
+        for k in self.keys:
+            for w in set(k.split()):
+                if len(w) >= MIN_UNIGRAM_LEN and not w.isdigit() and not self._is_common(w):
+                    self.word_index.setdefault(w, []).append(k)
+        self.index_words = list(self.word_index)
         self.phonetic: dict[str, list[str]] = {}
         for k in self.keys:
             self.phonetic.setdefault(_phonetic(k), []).append(k)
@@ -121,13 +153,18 @@ class Corrector:
                 if not toks or all(t.isdigit() for t in toks):
                     continue
                 all_common = all(self._is_common(t) for t in toks)
-                if n == 1 and (all_common or len(gram) < MIN_UNIGRAM_LEN):
+                if n == 1 and len(gram) < MIN_UNIGRAM_LEN:
+                    continue
+                if n == 1 and all_common and not (gram in self.small_keys and gram not in self.protected):
                     continue  # never "correct" an ordinary single word
                 found = self._lookup(gram, n)
                 if found:
                     corr, options = found
                     if all_common and corr.method != "exact" and corr.score < 92:
                         continue  # phrases of everyday words need a near-perfect match
+                    vt = normalize(corr.value).split()
+                    if n > 1 and ((toks[0] in COMMON and toks[0] != vt[0]) or (toks[-1] in COMMON and toks[-1] != vt[-1])):
+                        continue  # 'led zepelin in' must not become the title 'Led Zeppelin I'
                     # longer phrases win over their own sub-words ("ribeirao preto" > "ribeirao")
                     # the bonus counts words of the matched VALUE, so padding a phrase with
                     # filler words ("of alternative and punk") earns nothing
@@ -150,7 +187,32 @@ class Corrector:
                 replacements.append((words[a][1], words[b - 1][2], corr.value))
         for start, end, value in sorted(replacements, reverse=True):
             result.text = result.text[:start] + value + result.text[end:]
+        named = {m.value for m in result.matches}
+        for i, (w, _, _) in enumerate(words):  # rare words that matched nothing above
+            if i not in taken and len(result.suggestions) < 2:
+                sug = self._suggest(w)
+                if sug and not named & set(sug["options"]):  # already named in the question
+                    result.suggestions.append(sug)
         return result
+
+    def _suggest(self, word: str) -> dict | None:
+        """Values that contain a word close to `word` ("zepelin" -> "Led Zeppelin")."""
+        tok = normalize(word)
+        if len(tok) < MIN_UNIGRAM_LEN or " " in tok or tok.isdigit() or self._is_common(tok):
+            return None
+        if _stem(tok) in self.schema_stems or \
+                process.extractOne(tok, self.schema_words, scorer=fuzz.ratio, score_cutoff=SUGGEST_MIN):
+            return None  # 'rented' is about the rental TABLE, not a misheard value
+        scored = {}
+        for w, s, _ in process.extract(tok, self.index_words, scorer=fuzz.ratio, limit=5, score_cutoff=SUGGEST_MIN):
+            for k in self.word_index[w]:
+                scored[k] = max(scored.get(k, 0), s)
+        if not scored:
+            return None
+        # closest word first, then the shortest value (the bare name before longer titles)
+        best = sorted(scored, key=lambda k: (-scored[k], len(k)))[:MAX_SUGGESTIONS]
+        return {"heard": word, "options": [self.entries[k]["value"] for k in best],
+                "columns": list(dict.fromkeys(c for k in best for c in self.entries[k]["columns"]))}
 
     def _canonical(self, key: str) -> tuple[str, list[str]]:
         """Dirty data holds misspelled copies of a value ('belo horizont', 'sao paluo'). Return the
