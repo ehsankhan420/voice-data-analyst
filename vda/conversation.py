@@ -26,6 +26,7 @@ class Pending:
     options: list[str] = field(default_factory=list)  # set when the corrector found 2 close values
     heard: str = ""        # the ambiguous words in the question
     sources: list[str] = field(default_factory=list)  # set when we asked "which database?"
+    chosen: list[str] = field(default_factory=list)   # the database the user already picked
 
 
 @dataclass

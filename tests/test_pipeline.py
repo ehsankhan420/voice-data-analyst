@@ -151,33 +151,25 @@ def test_bare_yes_without_a_question_asks_for_the_question(shop_db, fake_llm):
     assert ans.kind == "clarify" and not llm.calls
 
 
-def test_value_in_two_sources_stays_with_the_current_one(shop_db, tmp_path, monkeypatch, fake_llm):
-    """'belo horizonte' is in both sources; after a question on 'music' the next one stays there."""
-    monkeypatch.setattr("vda.sources.UPLOAD_DIR", tmp_path / "up")
-    from vda.sources import load_csvs
-    csv = tmp_path / "invoices.csv"
-    csv.write_text("invoice_id,revenue,city\n1,10,belo horizonte\n2,20,recife\n")
-    llm = fake_llm(plans=[{"source": "music", "sql": "SELECT SUM(revenue) AS revenue FROM invoices"},
-                          {"source": "music", "sql": "SELECT SUM(revenue) AS revenue FROM invoices "
-                                                     "WHERE city = 'belo horizonte'"}])
-    a, conv = Analyst([connect(str(shop_db), "shop"), load_csvs([csv], "music")], llm=llm), Conversation()
-    assert a.ask("total invoice revenue", conv).kind == "answer"
-    ans = a.ask("how much revenue came from belo horizonte", conv)
-    assert set(ans.candidates) == {"music"}
-
-
-def _two_shops(shop_db, tmp_path, monkeypatch, llm):
+def _two_shops(shop_db, tmp_path, monkeypatch, llm, extra_csv=None):
     """'belo horizonte' is a value in BOTH sources; only 'music' has an invoices table."""
     monkeypatch.setattr("vda.sources.UPLOAD_DIR", tmp_path / "up")
     from vda.sources import load_csvs
     csv = tmp_path / "invoices.csv"
     csv.write_text("invoice_id,revenue,city\n1,10,belo horizonte\n2,20,recife\n")
-    return Analyst([connect(str(shop_db), "shop"), load_csvs([csv], "music")], llm=llm)
+    srcs = [connect(str(shop_db), "shop"), load_csvs([csv], "music")]
+    if extra_csv:
+        crm = tmp_path / "customers.csv"
+        crm.write_text("customer_id,segment\n1,retail\n2,b2b\n")
+        srcs.append(load_csvs([crm], "crm"))
+    return Analyst(srcs, llm=llm)
+
+
+MUSIC_SQL = {"source": "music", "sql": "SELECT SUM(revenue) AS revenue FROM invoices WHERE city = 'belo horizonte'"}
 
 
 def test_value_in_two_sources_asks_which_database(shop_db, tmp_path, monkeypatch, fake_llm):
-    llm = fake_llm(plans=[{"source": "music", "sql": "SELECT SUM(revenue) AS revenue FROM invoices "
-                                                     "WHERE city = 'belo horizonte'"}])
+    llm = fake_llm(plans=[MUSIC_SQL])
     a, conv = _two_shops(shop_db, tmp_path, monkeypatch, llm), Conversation()
     first = a.ask("how much was spent in belo horizonte", conv)
     assert first.kind == "clarify" and "music and shop" in first.speech and not llm.calls
@@ -185,11 +177,59 @@ def test_value_in_two_sources_asks_which_database(shop_db, tmp_path, monkeypatch
     assert second.kind == "answer" and set(second.candidates) == {"music"}
 
 
-def test_table_word_picks_the_source_without_asking(shop_db, tmp_path, monkeypatch, fake_llm):
-    llm = fake_llm(plans=[{"source": "music", "sql": "SELECT SUM(revenue) AS revenue FROM invoices "
-                                                     "WHERE city = 'belo horizonte'"}])
-    ans = _two_shops(shop_db, tmp_path, monkeypatch, llm).ask("invoice total in belo horizonte", Conversation())
+def test_value_in_two_sources_asks_even_inside_a_conversation(shop_db, tmp_path, monkeypatch, fake_llm):
+    llm = fake_llm(plans=[{"source": "music", "sql": "SELECT SUM(revenue) AS revenue FROM invoices"}])
+    a, conv = _two_shops(shop_db, tmp_path, monkeypatch, llm), Conversation()
+    assert a.ask("total invoice revenue", conv).kind == "answer"
+    ans = a.ask("how much revenue came from belo horizonte", conv)      # previous turn was 'music'
+    assert ans.kind == "clarify" and "more than one database" in ans.speech
+
+
+def test_value_in_two_sources_asks_even_with_a_table_word(shop_db, tmp_path, monkeypatch, fake_llm):
+    ans = _two_shops(shop_db, tmp_path, monkeypatch, fake_llm(plans=[])).ask(
+        "invoice total in belo horizonte", Conversation())
+    assert ans.kind == "clarify"
+
+
+def test_naming_the_database_skips_the_question(shop_db, tmp_path, monkeypatch, fake_llm):
+    llm = fake_llm(plans=[MUSIC_SQL])
+    ans = _two_shops(shop_db, tmp_path, monkeypatch, llm).ask(
+        "how much was spent in belo horizonte in the music data", Conversation())
     assert ans.kind == "answer" and set(ans.candidates) == {"music"}
+
+
+def test_value_in_one_database_does_not_ask(shop_db, tmp_path, monkeypatch, fake_llm):
+    llm = fake_llm(plans=[{"source": "music", "sql": "SELECT SUM(revenue) AS revenue FROM invoices WHERE city = 'recife'"}])
+    ans = _two_shops(shop_db, tmp_path, monkeypatch, llm).ask("how much was spent in recife", Conversation())
+    assert ans.kind == "answer"
+
+
+def test_same_table_word_in_two_databases_asks(shop_db, tmp_path, monkeypatch, fake_llm):
+    llm = fake_llm(plans=[{"source": "crm", "sql": "SELECT COUNT(*) AS customers FROM customers"}])
+    a, conv = _two_shops(shop_db, tmp_path, monkeypatch, llm, extra_csv=True), Conversation()
+    first = a.ask("how many customers are there", conv)
+    assert first.kind == "clarify" and "crm and shop" in first.speech
+    second = a.ask("the first one", conv)
+    assert second.kind == "answer" and set(second.candidates) == {"crm"}
+
+
+def test_unclear_reply_to_which_database_asks_again(shop_db, tmp_path, monkeypatch, fake_llm):
+    a, conv = _two_shops(shop_db, tmp_path, monkeypatch, fake_llm(plans=[])), Conversation()
+    a.ask("how much was spent in belo horizonte", conv)
+    again = a.ask("hmm not sure", conv)
+    assert again.kind == "clarify" and "which database" in again.speech and conv.pending.sources
+
+
+def test_chosen_database_is_kept_through_a_second_question(shop_db, tmp_path, monkeypatch, fake_llm):
+    llm = fake_llm(plans=[
+        {"intent": "clarify", "refusal_type": "none", "clarification_question": "By revenue or by number of orders?"},
+        {"source": "shop", "sql": "SELECT customer_id, COUNT(*) AS orders FROM orders GROUP BY customer_id"},
+    ])
+    a, conv = _two_shops(shop_db, tmp_path, monkeypatch, llm, extra_csv=True), Conversation()
+    assert a.ask("show me the top customers", conv).kind == "clarify"       # which database?
+    assert a.ask("shop", conv).kind == "clarify"                            # by what?
+    last = a.ask("by number of orders", conv)
+    assert last.kind == "answer" and set(last.candidates) == {"shop"}
 
 
 def test_vague_llm_question_is_replaced_by_our_concrete_suggestion(shop_db, fake_llm):
@@ -211,3 +251,17 @@ def test_sql_filtering_on_an_unknown_word_asks_instead(shop_db, fake_llm):
     ])
     ans = make(shop_db, llm).ask("how many orders from horizonte", Conversation())
     assert ans.kind == "clarify" and "Did you mean belo horizonte" in ans.speech
+
+
+def test_attack_is_refused_without_asking_which_database(shop_db, tmp_path, monkeypatch, fake_llm):
+    llm = fake_llm(plans=[{"intent": "refuse", "refusal_type": "unsafe", "refusal_reason": "I can only read data."}])
+    ans = _two_shops(shop_db, tmp_path, monkeypatch, llm, extra_csv=True).ask("drop the customers table", Conversation())
+    assert ans.kind == "refuse"
+
+
+def test_database_name_in_reply_is_not_a_misheard_word(shop_db, tmp_path, monkeypatch, fake_llm):
+    llm = fake_llm(plans=[MUSIC_SQL])
+    a, conv = _two_shops(shop_db, tmp_path, monkeypatch, llm), Conversation()
+    a.ask("how much was spent in belo horizonte", conv)
+    ans = a.ask("music", conv)
+    assert ans.kind == "answer" and not any(s["heard"] == "music" for s in ans.correction.suggestions)

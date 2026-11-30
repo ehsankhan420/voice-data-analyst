@@ -86,7 +86,7 @@ A full rehearsal with **Olist, Chinook and Sakila connected together** then show
 
 | Problem | Fix |
 |---|---|
-| "how much did customers from canada spend" answered from Chinook while the user meant Sakila | a value found in several databases is never guessed: keep the previous turn's source, or a table named only in one source ("film rentals"), or **ask which database** |
+| "how much did customers from canada spend" answered from Chinook while the user meant Sakila | the terms of a question (a value like "Canada", or a table word like "customers") found in several databases are never guessed: the system **always asks which database**, unless the user names it |
 | "penelope gines" → suggested the Olist cities "dona inês", "santa ines" before Sakila's GUINESS | suggestions from the same table / database as the other recognised names come first |
 | the LLM asked its own vague question ("Did you mean the actor Penelope?"), and "yes" counted every Penelope | when there are concrete matches, the system writes the "Did you mean…?" question itself |
 | after "no, I meant penelope gines" the SQL searched for 'gines' and said "0 films" | SQL that filters on a word known **not** to be in the data is turned into a "Did you mean…?" question |

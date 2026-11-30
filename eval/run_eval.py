@@ -291,8 +291,12 @@ def part_sql(analyst, sleep, dataset="nl2sql.yaml", out="nl2sql.csv",
         conv = Conversation()
         ans = safe_ask(analyst, it["question"], conv)
         clarified = ans.kind == "clarify"
-        if clarified:  # answer the clarification like a user would, then score the final answer
-            ans = safe_ask(analyst, it.get("clarify_answer") or f"the {it['source']} data", conv)
+        for _ in range(2):  # answer clarifications like a user would, then score the final answer
+            if ans.kind != "clarify":
+                break
+            which_db = "database" in ans.speech
+            reply = f"the {it['source']} data" if which_db else (it.get("clarify_answer") or f"the {it['source']} data")
+            ans = safe_ask(analyst, reply, conv)
         ok = ans.kind == "answer" and results_match(ans.df, gold)
         ok_lenient = ans.kind == "answer" and results_match_lenient(ans.df, gold)
         rows.append({"id": it["id"], "source": it["source"], "question": it["question"], "outcome": ans.kind,

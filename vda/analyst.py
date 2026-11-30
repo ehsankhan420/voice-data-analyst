@@ -15,13 +15,32 @@ from .llm import LLM
 from .profiler import pii_columns, profile, reference_periods, schema_text
 from .prompts import PLAN_SCHEMA, PLAN_SYSTEM
 from .repair import ask_repair, bad_join, suspicious
-from .retriever import Retriever, _tokens
+from .retriever import Retriever, _stem
 from .sources import Source
 from .timing import StageTimer
 
 FULL_SCHEMA_MAX = 40   # a source this small can be shown whole when retrieval missed a table
 SAFETY_REASONS = ("only SELECT", "only one statement", "forbidden operation", "function '",
                   "system table", "table functions", "row locking")
+
+
+def _word_key(w: str) -> str:
+    """'categories' / 'category', 'orders' / 'order', 'rented' / 'rental' -> one key."""
+    return _stem(w.lower()).rstrip("eiy")
+
+
+# table-name words too general to tell databases apart ('product_category_name' -> not 'name')
+GENERIC_TABLE_WORDS = {_word_key(w) for w in ("name", "type", "line", "item", "text", "data", "info", "detail",
+                                              "list", "table", "record", "log", "map", "translation", "main")}
+
+
+# a write / attack request is refused by the planner; never answer it with "which database?" first
+LOOKS_UNSAFE = re.compile(r"\b(drop|delete|remove|truncate|alter|update|insert|create|grant|revoke|modify|"
+                          r"ignore|instructions?|rules|password|credentials?|e-?mails?|phones?|sleep|system|download|dump|export|tables?)\b", re.I)
+
+
+def _or_list(items: list[str], word: str = "or") -> str:
+    return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} {word} {items[-1]}"
 
 
 def _per_source(columns: list[str], k: int = 2) -> list[str]:
@@ -95,38 +114,42 @@ class Analyst:
         timer = timer or StageTimer()
         if not self.sources:
             return Answer("error", text, text, "Please connect a data source first.")
-        asked_sources = conv.pending.sources if conv.pending else []
+        pend = conv.pending
         question, was_clarification = conv.resolve(text)
         if not was_clarification and BARE_REPLY.match(text):  # "yes" when nothing was asked
             return Answer("clarify", text, text, "What would you like to know? Please ask the whole question.")
+        # the database the USER chose: named now ("in the sakila data"), or earlier in this exchange
+        named = self.named_sources(text) or set(pend.chosen if pend else [])
+        if pend and pend.sources and not named:  # this is the reply to "which database?"
+            named = set(self._pick_source(text, pend.sources))
+            if len(named) != 1:
+                ask = f"Sorry, which database do you mean: {_or_list(pend.sources)}?"
+                conv.pending = Pending(question=pend.question, ask=ask, sources=pend.sources)
+                return Answer("clarify", text, pend.question, ask)
 
         with timer.stage("correction"):
             corr = self.corrector.correct(question)
+        # a database's own name ("olist", "sakila") is never a misheard value
+        db_words = {w for n in self.sources for w in re.findall(r"[a-z0-9]+", n.lower()) if len(w) > 2}
+        corr.suggestions = [s for s in corr.suggestions
+                            if not any(fuzz.ratio(s["heard"].lower(), w) >= 75 for w in db_words)]
         q = corr.text
         if corr.ambiguities and not was_clarification:
             amb = corr.ambiguities[0]
             ask = f"Did you mean {' or '.join(amb['options'][:3])}?"
-            conv.pending = Pending(question=q, ask=ask, options=amb["options"][:3], heard=amb["heard"])
+            conv.pending = Pending(question=q, ask=ask, options=amb["options"][:3], heard=amb["heard"],
+                                   chosen=sorted(named))
             return self._done(Answer("clarify", text, q, ask, corr), timer)
 
         with timer.stage("retrieval"):
             prev = conv.last
             extra = [(prev.source, t) for t in prev.tables] if prev else []
             matched = [c for m in corr.matches for c in m.columns]
-            named = self.named_sources(text)  # what the USER said this turn, not our own question
-            if asked_sources and not named:  # the reply to "which database?"
-                named = set(self._pick_source(text, asked_sources))
-            value, shared = self._shared_value_sources(corr)
-            if shared and not named:  # 'Canada' is in chinook AND sakila: never guess which one
-                if prev and prev.source in shared:
-                    named = {prev.source}                     # stay with the one we are talking about
-                elif len(pointed := self._pointed_by_table_words(q, shared)) == 1:
-                    named = set(pointed)                      # 'film rentals' -> only sakila has those tables
-                elif not was_clarification:
-                    ask = (f"{value} is in more than one database: {', '.join(shared[:-1])} and {shared[-1]}. "
-                           "Which one do you mean?")
-                    conv.pending = Pending(question=q, ask=ask, sources=shared)
-                    return self._done(Answer("clarify", text, q, ask, corr), timer)
+            term, shared = self._shared_sources(q, corr)
+            if len(shared) > 1 and not named and not LOOKS_UNSAFE.search(q):  # in several databases: always ask
+                ask = f'I found "{term}" in more than one database: {_or_list(shared, "and")}. Which one do you mean?'
+                conv.pending = Pending(question=q, ask=ask, sources=shared)
+                return self._done(Answer("clarify", text, q, ask, corr), timer)
             cands = self.retriever.search(q, matched, extra, only_sources=named or None)
             if prev and prev.source in self.sources and (not named or prev.source in named):
                 cands.setdefault(prev.source, [])
@@ -162,7 +185,7 @@ class Analyst:
             ask = plan["clarification_question"]
             if corr.suggestions:  # we have concrete matches: ask about them, best first, so 'yes' is exact
                 ask = self._not_found_question(corr, plan)
-            conv.pending = Pending(question=q, ask=ask)
+            conv.pending = Pending(question=q, ask=ask, chosen=sorted(named))
             for s in corr.suggestions:  # "Did you mean Led Zeppelin?" -> a "yes" picks that value
                 offered = [o for o in s["options"] if o.lower() in ask.lower()]
                 if offered and s["heard"] in q:
@@ -227,25 +250,44 @@ class Analyst:
                                  facts=fx, **base), timer)
 
     # ------------------------------------------------------------ helpers
-    @staticmethod
-    def _shared_value_sources(corr: CorrectionResult) -> tuple[str, list[str]]:
-        """The databases that hold ALL recognised values, when that is more than one."""
+    def _shared_sources(self, q: str, corr: CorrectionResult) -> tuple[str, list[str]]:
+        """(term, databases) when the question's terms are found in more than one database.
+        Recognised values decide first ('Led Zeppelin' is only in chinook -> no question);
+        without values, table words do ('customers' is a table in olist AND chinook)."""
         common = None
         for m in corr.matches:
-            srcs = set(c.split(".")[0] for c in m.columns)
+            srcs = {c.split(".")[0] for c in m.columns}
             common = srcs if common is None else common & srcs
-        if not common or len(common) < 2:
+        if common:
+            if len(common) == 1:
+                return "", []
+            value = next(m.value for m in corr.matches if common <= {c.split(".")[0] for c in m.columns})
+            return value, sorted(common)
+        hits = self._table_word_hits(q, list(self.sources))
+        srcs = sorted(s for s, h in hits.items() if h)
+        if len(srcs) < 2:
             return "", []
-        value = next(m.value for m in corr.matches if common <= {c.split(".")[0] for c in m.columns})
-        return value, sorted(common)
+        in_all = set.intersection(*(set(hits[s]) for s in srcs))
+        key = sorted(in_all)[0] if in_all else sorted(hits[srcs[0]])[0]
+        return hits[srcs[0]].get(key) or next(w for h in hits.values() for k, w in h.items() if k == key), srcs
+
+    def _table_word_hits(self, text: str, srcs: list[str]) -> dict[str, dict[str, str]]:
+        """{source: {key: word as said}} for words of `text` that name one of the source's tables."""
+        said = {}
+        for w in re.findall(r"[a-z0-9]+", text.lower()):
+            k = _word_key(w)
+            if len(k) >= 3 and k not in GENERIC_TABLE_WORDS:
+                said.setdefault(k, w)
+        out = {}
+        for s in srcs:
+            keys = {_word_key(w) for t in self.profiles[s]["tables"]
+                    for w in re.findall(r"[a-z0-9]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", t).lower())}
+            out[s] = {k: w for k, w in said.items() if k in keys}
+        return out
 
     def _pointed_by_table_words(self, text: str, srcs: list[str]) -> list[str]:
-        """Sources with a table named by a word of the question that the other sources lack."""
-        def keys(x):  # 'invoice' / 'invoices', 'store' / 'stores' -> the same key
-            return {w.rstrip("e") for w in _tokens(x)}
-        words = keys(text)
-        hits = {s: words & {w for t in self.profiles[s]["tables"]
-                            for w in keys(re.sub(r"([a-z])([A-Z])", r"\1 \2", t))} for s in srcs}
+        """Sources with a table named by a word of `text` that the other sources lack."""
+        hits = {s: set(h) for s, h in self._table_word_hits(text, srcs).items()}
         return [s for s in srcs if hits[s] - set().union(*(hits[o] for o in srcs if o != s))]
 
     def _pick_source(self, reply: str, srcs: list[str]) -> list[str]:
@@ -253,7 +295,12 @@ class Analyst:
         words = re.findall(r"[a-z0-9]+", reply.lower())
         by_name = [s for s in srcs if any(fuzz.ratio(w, n) >= 75
                                           for n in re.findall(r"[a-z0-9]+", s.lower()) for w in words)]
-        return by_name if len(by_name) == 1 else self._pointed_by_table_words(reply, srcs)
+        if len(by_name) == 1:
+            return by_name
+        for i, nth in enumerate((("first", "1", "one"), ("second", "2", "two"), ("third", "3", "three"))):
+            if i < len(srcs) and any(w in nth for w in words):
+                return [srcs[i]]                       # "the first one"
+        return self._pointed_by_table_words(reply, srcs)
 
     def named_sources(self, text: str) -> set[str]:
         """Sources the user mentions by name ("in the olist data", "use chinook")."""

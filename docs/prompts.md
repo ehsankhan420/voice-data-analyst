@@ -57,6 +57,7 @@ the documentation. The author reviewed and ran all of it and made the design dec
 | 15 | *(pasted app output of a full rehearsal: the Canada question after a Sakila question answered from Chinook; "lead zipplin → Led Zeppelin" shown twice)* | a value found in several sources keeps to the conversation's current source; duplicate correction notes removed; demo order changed |
 | 16 | "i restarted but it is still finding it from chinook"; "i just want you to make sure that it goes through all the databases when uploaded from connection string or direct files because it is how it will be actually tested and i cannot afford a mess up at that time" | "which database?" question for values found in several sources; context-ranked suggestions; system-written "Did you mean"; unknown-word SQL check; wrong-join check; tests |
 | 17 | *(pasted app output of a rehearsal with olist, chinook, sakila and taxis.csv connected: the Canada question stayed with Chinook after a Chinook turn)* | connecting or removing a database now starts a new conversation |
+| 18 | "if there are same query terms in multiple databases, it should always ask which database, make sure this works correctly" | always ask when a question's values (or, without values, table words) are in several databases, unless the user names one; replies by name, "the first one" or description; choice kept through a second question; attacks skip it; tests |
 
 ### B.2 Originality audit (prompt 9)
 - **Text overlap check.** Every document and evaluation file was compared with the project brief,
