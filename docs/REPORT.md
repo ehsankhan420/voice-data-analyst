@@ -40,7 +40,7 @@ with a different domain. *Northwind* is kept back as an unseen database for the 
 
 ## 3. Core modules
 
-![System architecture: numbers are the core modules](architecture.png)
+![System architecture: numbers are the core modules](architecture.png){width=4.6in}
 
 *Figure 1. System architecture (source: `docs/architecture.mmd`; request flow in `docs/architecture.md`).*
 
